@@ -13,7 +13,7 @@ required_apps = ["erpnext"]
 add_to_apps_screen = [
 	{
 		"name": "amy_time",
-		"logo": "/assets/amy_time/images/logo.svg",
+		"logo": "/assets/amy_time/images/logo.png",
 		"title": "Amy Time",
 		"route": "/app/amy-time",
 	}

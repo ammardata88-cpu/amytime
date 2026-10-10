@@ -308,7 +308,7 @@
 		return h("div", { class: "auth" }, langBtn(), brand(), form,
 			h("button", { class: "btn ghost", onclick: () => { S.screen = "activate"; render(); } }, t("haveCode")));
 	}
-	const brand = () => h("div", { class: "brand" }, h("img", { src: `${ASSETS}/images/logo.svg`, alt: "" }), h("h1", null, A.title || t("app")));
+	const brand = () => h("div", { class: "brand" }, h("img", { src: `${ASSETS}/images/logo.png`, alt: "" }), h("h1", null, A.title || t("app")));
 
 	function activateScreen() {
 		const u = input({ type: "text", autocapitalize: "none", autocomplete: "username" });

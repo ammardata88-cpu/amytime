@@ -5,14 +5,14 @@
 	--ink: #14211f;
 	--muted: #5d6f6b;
 	--line: #dfe8e5;
-	--brand: #0f766e;
-	--brand-2: #14b8a6;
+	--brand: #0b7a9b;
+	--brand-2: #11b0d8;
 	--brand-ink: #ffffff;
 	--ok: #15803d;
 	--warn: #b45309;
 	--bad: #b91c1c;
 	--info: #1d4ed8;
-	--shadow: 0 6px 24px rgba(15, 118, 110, 0.12);
+	--shadow: 0 6px 24px rgba(11, 122, 155, 0.12);
 	--radius: 18px;
 	--safe-b: env(safe-area-inset-bottom, 0px);
 }
@@ -98,7 +98,7 @@ textarea.in { min-height: 84px; resize: vertical; }
 	width: 168px; height: 168px; border-radius: 50%; border: 0; cursor: pointer; color: #fff;
 	font-size: 1.25rem; font-weight: 800; display: grid; place-items: center; text-align: center; padding: 10px;
 	background: radial-gradient(circle at 30% 25%, var(--brand-2), var(--brand));
-	box-shadow: 0 0 0 10px rgba(20, 184, 166, 0.14), 0 14px 30px rgba(15, 118, 110, 0.35);
+	box-shadow: 0 0 0 10px rgba(20, 184, 166, 0.14), 0 14px 30px rgba(11, 122, 155, 0.35);
 	transition: transform 0.12s;
 }
 .punch:active { transform: scale(0.96); }

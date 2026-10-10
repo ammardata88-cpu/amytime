@@ -56,8 +56,6 @@ bench restart
 | الطلبات | Amy Time Change, Amy Leave Request, Amy Leave Permission, Amy Overtime Request, Amy Checkout Request, Amy Attendance Request, Amy Justification |
 | أخرى | Amy Notification |
 
-أسماء الحقول محفوظة قدر الإمكان من نسخة Afal Time لتسهيل نقل البيانات (export/import بـ Data Import بنفس الأسماء بعد استبدال البادئة).
-
 ## البنية / Architecture
 
 - `amy_time/services/` منطق نقي قابل للاختبار (`geo`, `face`, `security`, `schedule`) + طبقة مرتبطة بـ Frappe (`punching`, `auth`, `daily`, `registration`, `requests`, `checkin`).
