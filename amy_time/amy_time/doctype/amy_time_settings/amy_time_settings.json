@@ -1,0 +1,238 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-10 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_general",
+  "portal_title",
+  "token_ttl_days",
+  "cb_general",
+  "max_failed_attempts",
+  "lockout_minutes",
+  "sb_face",
+  "require_face",
+  "punch_method",
+  "face_threshold",
+  "cb_face",
+  "check_duplicate_face",
+  "save_punch_photo",
+  "auto_approve_registration",
+  "sb_loc",
+  "require_location",
+  "max_gps_accuracy_m",
+  "default_location_group",
+  "cb_loc",
+  "allow_pending_outside",
+  "sb_rules",
+  "device_binding",
+  "min_minutes_between_punches",
+  "punch_window_hours",
+  "late_count_from",
+  "cb_rules",
+  "default_shift_plan",
+  "sync_employee_checkin"
+ ],
+ "fields": [
+  {
+   "fieldname": "sb_general",
+   "fieldtype": "Section Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "portal_title",
+   "fieldtype": "Data",
+   "label": "Portal Title",
+   "default": "Amy Time"
+  },
+  {
+   "fieldname": "token_ttl_days",
+   "fieldtype": "Int",
+   "label": "Login Validity (days)",
+   "default": "30"
+  },
+  {
+   "fieldname": "cb_general",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_failed_attempts",
+   "fieldtype": "Int",
+   "label": "Max Failed Logins",
+   "default": "5"
+  },
+  {
+   "fieldname": "lockout_minutes",
+   "fieldtype": "Int",
+   "label": "Lockout Duration (minutes)",
+   "default": "15"
+  },
+  {
+   "fieldname": "sb_face",
+   "fieldtype": "Section Break",
+   "label": "Face Verification"
+  },
+  {
+   "fieldname": "require_face",
+   "fieldtype": "Check",
+   "label": "Require Face Verification",
+   "default": "1"
+  },
+  {
+   "fieldname": "punch_method",
+   "fieldtype": "Select",
+   "label": "Punch Verification Method",
+   "description": "face: a face capture on every punch (strongest). face_or_device: the employee chooses. device: only checks the bound phone, not the employee's identity.",
+   "options": "face\nface_or_device\ndevice",
+   "default": "face"
+  },
+  {
+   "fieldname": "face_threshold",
+   "fieldtype": "Float",
+   "label": "Match Threshold",
+   "description": "Lower = stricter. Recommended 0.45 - 0.55",
+   "default": "0.5"
+  },
+  {
+   "fieldname": "cb_face",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "check_duplicate_face",
+   "fieldtype": "Check",
+   "label": "Check Duplicate Faces",
+   "description": "Prevents enrolling the same face on two accounts",
+   "default": "1"
+  },
+  {
+   "fieldname": "save_punch_photo",
+   "fieldtype": "Check",
+   "label": "Save a Photo With Every Punch",
+   "default": "1"
+  },
+  {
+   "fieldname": "auto_approve_registration",
+   "fieldtype": "Check",
+   "label": "Auto-approve Registration Requests",
+   "description": "If off, registration requests need HR approval",
+   "default": "0"
+  },
+  {
+   "fieldname": "sb_loc",
+   "fieldtype": "Section Break",
+   "label": "Location"
+  },
+  {
+   "fieldname": "require_location",
+   "fieldtype": "Check",
+   "label": "Require Presence Inside Location",
+   "default": "1"
+  },
+  {
+   "fieldname": "max_gps_accuracy_m",
+   "fieldtype": "Int",
+   "label": "Max Accepted GPS Error (m)",
+   "default": "200"
+  },
+  {
+   "fieldname": "default_location_group",
+   "fieldtype": "Link",
+   "label": "Default Location Group",
+   "options": "Amy Location Group"
+  },
+  {
+   "fieldname": "cb_loc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allow_pending_outside",
+   "fieldtype": "Check",
+   "label": "Allow Outside-location Punch For Approval",
+   "description": "An employee outside the location can send the punch with a reason; it appears in Pending punches",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_rules",
+   "fieldtype": "Section Break",
+   "label": "General Rules"
+  },
+  {
+   "fieldname": "device_binding",
+   "fieldtype": "Check",
+   "label": "Bind Employee To One Device",
+   "default": "1"
+  },
+  {
+   "fieldname": "min_minutes_between_punches",
+   "fieldtype": "Int",
+   "label": "Minimum Gap Between Punches (min)",
+   "default": "1"
+  },
+  {
+   "fieldname": "punch_window_hours",
+   "fieldtype": "Int",
+   "label": "Overnight Punch Window (hours)",
+   "description": "A punch within this many hours after an overnight shift ends still belongs to that shift's day",
+   "default": "4"
+  },
+  {
+   "fieldname": "late_count_from",
+   "fieldtype": "Select",
+   "label": "Count Late Minutes From",
+   "description": "Shift Start: once the grace period is exceeded, late minutes are counted from the shift start. After Grace: only the minutes beyond the grace period are counted.",
+   "options": "Shift Start\nAfter Grace",
+   "default": "Shift Start"
+  },
+  {
+   "fieldname": "cb_rules",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_shift_plan",
+   "fieldtype": "Link",
+   "label": "Default Shift Plan",
+   "options": "Amy Shift Plan"
+  },
+  {
+   "fieldname": "sync_employee_checkin",
+   "fieldtype": "Check",
+   "label": "Sync Punches With ERPNext",
+   "description": "Every approved punch is created as an Employee Checkin for the linked employee (needs HRMS)",
+   "default": "1"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-10 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Amy Time",
+ "name": "Amy Time Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1
+}

@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  core-logic:
+    name: Core logic tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests (pure Python, no Frappe needed)
+        run: python -m unittest amy_time.tests.test_logic -v
+      - name: Byte-compile every module
+        run: python -m compileall -q amy_time
+
+  consistency:
+    name: Metadata consistency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generated DocTypes are in sync with dev/gen_doctypes.py
+        run: |
+          python dev/gen_doctypes.py
+          git diff --exit-code -- amy_time
+      - name: DocType / controller cross-check
+        run: python dev/check_metadata.py
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check amy_time dev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: JavaScript syntax
+        run: |
+          for f in $(git ls-files 'amy_time/**/*.js' ':!:amy_time/public/vendor/**'); do node --check "$f"; done

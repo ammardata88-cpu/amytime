@@ -1,0 +1,37 @@
+[project]
+name = "amy_time"
+authors = [
+    { name = "Amy Tech" }
+]
+description = "Face + GPS attendance (check-in / check-out) for ERPNext on Frappe v15 and v16"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+dynamic = ["version"]
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<17.0.0"
+erpnext = ">=15.0.0,<17.0.0"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.format]
+indent-style = "tab"
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "UP", "B"]
+ignore = [
+    "E101",  # tabs are the Frappe style
+    "W191",
+    "E501",
+    "B904",
+    "UP037",
+]

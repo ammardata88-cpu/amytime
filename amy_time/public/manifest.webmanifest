@@ -1,0 +1,14 @@
+{
+  "name": "Amy Time",
+  "short_name": "Amy Time",
+  "description": "Face + GPS attendance",
+  "start_url": "/amy-time",
+  "scope": "/amy-time",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7f6",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "/assets/amy_time/images/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

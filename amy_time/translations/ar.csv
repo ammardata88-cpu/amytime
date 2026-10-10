@@ -1,0 +1,339 @@
+'To Time' must be after 'From Time' on the same day.,«إلى وقت» يجب أن يكون بعد «من وقت» في نفس اليوم.
+A daily record for {0} on {1} already exists: {2},يوجد سجل يومي للموظف {0} بتاريخ {1} بالفعل: {2}
+A leave cannot be longer than one year.,لا يمكن أن تزيد الإجازة عن سنة.
+A permission cannot be longer than 12 hours.,لا يمكن أن يزيد الإذن عن 12 ساعة.
+A punch within this many hours after an overnight shift ends still belongs to that shift's day,أي حركة خلال هذه المدة بعد نهاية الدوام الليلي تُحسب على يوم ذلك الدوام
+A time change cannot span more than one year.,لا يمكن أن يمتد تغيير المواعيد لأكثر من سنة.
+Absence,غياب
+Absent,غائب
+Accept as Punch,اعتماد كبصمة
+Accepted,مقبول
+Accepted from rejected punch {0} ({1}),تم القبول من البصمة المرفوضة {0} ({1})
+Actions,إجراءات
+Activation,تفعيل
+Activation Code,كود التفعيل
+Activation code: <b style='font-size:1.3em;letter-spacing:2px'>{0}</b> — give it to the employee together with the username and the portal link ({1}).,كود التفعيل: <b style='font-size:1.3em;letter-spacing:2px'>{0}</b> — سلّمه للموظف مع اسم المستخدم ورابط البوابة ({1}).
+Active,نشط
+Address,العنوان
+After Grace,بعد فترة السماح
+All,الجميع
+Allow Outside-location Punch For Approval,السماح بإرسال حركة خارج الموقع للاعتماد
+Allow Punching From Anywhere,السماح بالبصمة من أي مكان
+Allow Punching From the App,السماح بالبصمة من التطبيق
+Allowed Radius (m),نصف القطر المسموح (متر)
+Allowed Radius must be between 10 and 5000 metres.,نطاق السماح لازم يكون بين 10 و5000 متر.
+Amy Attendance Request,طلب حضور
+Amy Attendance Summary,ملخص الحضور
+Amy Checkout Request,طلب انصراف
+Amy Daily Attendance,الحضور اليومي
+Amy Daily Record,سجل يومي
+Amy Device,جهاز
+Amy Employee,موظف
+Amy Justification,تبرير
+Amy Leave Permission,استئذان
+Amy Leave Request,طلب إجازة
+Amy Location,موقع
+Amy Location Group,مجموعة مواقع
+Amy Location Group Item,عنصر مجموعة مواقع
+Amy Notification,إشعار
+Amy Overtime Request,طلب عمل إضافي
+Amy Punch,حركة بصمة
+Amy Registration Request,طلب تسجيل
+Amy Rejected Punch,حركة مرفوضة
+Amy Shift Plan,خطة دوام
+Amy Shift Plan Day,يوم خطة دوام
+Amy Time,عمي تايم
+Amy Time Change,تغيير دوام
+Amy Time Settings,إعدادات عمي تايم
+An employee outside the location can send the punch with a reason; it appears in Pending punches,الموظف خارج الموقع يقدر يرسل الحركة مع سبب، وتظهر في «الحركات المعلقة»
+Annual,سنوية
+App,التطبيق
+Approve,اعتماد
+Approved,معتمد
+Approved Overtime (min),العمل الإضافي المعتمد (دقيقة)
+Assignment,تكليف
+Attachment,المرفق
+Attendance,الحضور
+Attendance Day,يوم الدوام
+Auto-approve Registration Requests,اعتماد طلبات التسجيل تلقائياً
+Basic Information,البيانات الأساسية
+Bereavement,وفاة
+Bind Employee To One Device,ربط الموظف بجهاز واحد
+Blocked,محظور
+Cancelled,ملغي
+Captured Photo,الصورة الملتقطة
+Check Duplicate Faces,فحص تكرار الوجه
+Choose a range of at most one year.,اختار فترة لا تزيد عن سنة.
+Choose the department this notification is for.,اختار القسم الموجّه له الإشعار.
+Choose the employee this notification is for.,اختار الموظف الموجّه له الإشعار.
+Conference,مؤتمر
+Coordinates,الإحداثيات
+Could not read your position. Allow location access and try again.,تعذّر تحديد موقعك. اسمح بالوصول للموقع وحاول تاني.
+Count Late Minutes From,احتساب دقائق التأخير من
+Create an approved punch at the original time?,إنشاء بصمة معتمدة في وقتها الأصلي؟
+Created Punch,الحركة المنشأة
+Daily Records,السجلات اليومية
+Date,التاريخ
+Day,اليوم
+Day Off,يوم راحة
+Days,الأيام
+Default Location Group,مجموعة المواقع الافتراضية
+Default Shift Plan,خطة الدوام الافتراضية
+Department,الإدارة
+Designation,المسمى الوظيفي
+Details,التفاصيل
+Device,الجهاز
+Device / Browser Details,تفاصيل الجهاز / المتصفح
+Device Change,تغيير الجهاز
+Device ID,معرف الجهاز
+Devices,الأجهزة
+Dismiss,تجاهل
+Dismissed,مُتجاهل
+Distance (m),المسافة (م)
+Distance From Location (m),المسافة من الموقع (م)
+Duplicate Face Of,وجه مكرر مع
+Duration (min),المدة (دقيقة)
+ERPNext,ERPNext
+ERPNext Employee,الموظف في ERPNext
+Early Leave,انصراف مبكر
+Early-leave Grace (min),فترة السماح للانصراف المبكر (دقيقة)
+Early-leave Minutes,دقائق الانصراف المبكر
+Email,البريد الإلكتروني
+Employee,الموظف
+Employee Checkin,Employee Checkin
+Employee No.,الرقم الوظيفي
+Employees,الموظفون
+Empty = the default group from Settings,فارغ = المجموعة الافتراضية من الإعدادات
+Empty = the default plan from Settings,فارغ = الخطة الافتراضية من الإعدادات
+Enrolled,مسجّل
+Every approved punch is created as an Employee Checkin for the linked employee (needs HRMS),كل حركة معتمدة تنزل في Employee Checkin للموظف المرتبط (تحتاج HRMS)
+Evidence,الأدلة
+Face,بصمة الوجه
+Face & Device,الوجه والجهاز
+Face Descriptor,Face Descriptor
+Face Distance,مسافة الوجه
+Face Distance (lower = more similar),مسافة الوجه (أقل = أشبه)
+Face Mismatch,الوجه غير مطابق
+Face Not Enrolled,الوجه غير مسجّل
+Face Photo,صورة الوجه
+Face Status,حالة الوجه
+Face Update,تحديث الوجه
+Face Verification,بصمة الوجه
+Failed Login Attempts,محاولات دخول فاشلة
+First Check-in,أول حضور
+First Seen,أول استخدام
+For field staff and external tasks: allows punching from anywhere while recording the coordinates,للمندوبين والمهام الخارجية: يسمح بالبصمة من أي مكان مع تسجيل الإحداثيات
+Friday,الجمعة
+From Date,من تاريخ
+From Time,من الساعة
+GPS Accuracy (m),دقة GPS (م)
+General,عام
+General Rules,القواعد العامة
+Geolocation is not available in this browser.,تحديد الموقع غير متاح في هذا المتصفح.
+Grace periods cannot be negative.,فترات السماح لا يمكن أن تكون سالبة.
+Group Name,اسم المجموعة
+Hajj,حج
+ID / Iqama Number,رقم الهوية / الإقامة
+IN,حضور
+"If off, registration requests need HR approval",لو غير مفعل: طلبات التسجيل تحتاج اعتماد من الموارد البشرية
+If the shift end is earlier than its start it is treated as an overnight shift ending the next day,لو نهاية الدوام أقل من بدايته يُعتبر دواماً ليلياً ينتهي في اليوم التالي
+Inactive,غير نشط
+Incomplete,غير مكتمل
+Justification,المبرر
+Justification Type,نوع المبرر
+Last Check-out,آخر انصراف
+Last Failed Attempt,آخر محاولة فاشلة
+Last Login,آخر دخول
+Last Seen,آخر استخدام
+Late,متأخر
+Late Grace (min),فترة السماح للتأخير (دقيقة)
+Late Minutes,دقائق التأخير
+Latitude,خط العرض Latitude
+Latitude / Longitude are out of range.,خط العرض / خط الطول خارج النطاق المسموح.
+Leave Type,نوع الإجازة
+Location,الموقع
+Location Group,مجموعة المواقع
+Location Name,اسم الموقع
+Locations,المواقع
+Locked Until,موقوف حتى
+Lockout Duration (minutes),مدة الإيقاف المؤقت (دقيقة)
+Lockout Duration must be at least 1 minute.,مدة الإيقاف لازم تكون دقيقة على الأقل.
+Login Validity (days),مدة صلاحية الدخول (يوم)
+Login Validity must be between 1 and 365 days.,صلاحية الدخول لازم تكون بين 1 و365 يوم.
+Longitude,خط الطول Longitude
+Lower = stricter. Recommended 0.45 - 0.55,أقل = أشد. الموصى به 0.45 - 0.55
+Manual,يدوي
+Map,الخريطة
+Marriage,زواج
+Match Threshold,حد التطابق
+Match Threshold must be between 0.2 and 0.9 (recommended 0.45 - 0.55).,حد التطابق لازم يكون بين 0.2 و0.9 (الموصى به 0.45 - 0.55).
+Maternity,وضع
+Max Accepted GPS Error (m),أقصى خطأ GPS مقبول (م)
+Max Accepted GPS Error must be at least 10 metres.,أقصى خطأ GPS مقبول لازم يكون 10 متر على الأقل.
+Max Failed Logins,أقصى محاولات دخول فاشلة
+Max Failed Logins must be at least 3.,أقصى عدد محاولات دخول فاشلة لازم يكون 3 على الأقل.
+Medical,طبية
+Message,نص الإشعار
+Minimum Gap Between Punches (min),أقل فاصل بين حركتين (دقيقة)
+Minimum Gap Between Punches cannot be negative.,أقل فاصل بين البصمات لا يمكن أن يكون سالبًا.
+Missing Punch,نسيان بصمة
+Mobile,رقم الجوال
+Monday,الاثنين
+Name,الاسم
+Nearest Location,أقرب موقع
+New Activation Code,كود تفعيل جديد
+New Shift End,نهاية الدوام الجديد
+New Shift Start,بداية الدوام الجديد
+No Face,لا يوجد وجه
+No Location,لا يوجد موقع
+Not Allowed,غير مسموح
+Not Enrolled,غير مسجّل
+Note / Reason,ملاحظة / سبب
+Notes,ملاحظات
+Notifications,الإشعارات
+OUT,انصراف
+Off Day,يوم راحة
+On Leave,في إجازة
+Only employees waiting for activation have an activation code.,كود التفعيل موجود فقط للموظفين في انتظار التفعيل.
+Open,مفتوح
+Other,أخرى
+Out Of Location,خارج الموقع
+Overnight Punch Window (hours),نافذة حركات الدوام الليلي (ساعة)
+Overnight Punch Window must be between 0 and 12 hours.,نافذة البصمة الليلية لازم تكون بين 0 و12 ساعة.
+Overtime Duration (min),مدة العمل الإضافي (دقيقة)
+Overtime Duration must be between 1 and 1440 minutes.,مدة العمل الإضافي لازم تكون بين 1 و1440 دقيقة.
+Password Hash,تجزئة كلمة المرور
+Pending,قيد الانتظار
+Pending Activation,بانتظار التفعيل
+Permission Minutes,دقائق المغادرات
+Permission Type,نوع المغادرة
+Personal,شخصية
+Photo,الصورة
+Pick the Location on the Map,حدد الموقع على الخريطة
+Platform,النظام
+Please pick the location on the map or enter its coordinates.,من فضلك حدد الموقع على الخريطة أو اكتب الإحداثيات.
+Portal Title,عنوان البوابة
+Posted On,تاريخ النشر
+Present,حاضر
+Prevents enrolling the same face on two accounts,يمنع تسجيل نفس الوجه على حسابين
+Punch Count,عدد الحركات
+Punch Photo,صورة البصمة
+Punch Time,وقت الحركة
+Punch Time cannot be in the future.,وقت البصمة لا يمكن أن يكون في المستقبل.
+Punch Type,نوع الحركة
+Punch Type must be IN or OUT.,نوع البصمة لازم يكون حضور (IN) أو انصراف (OUT).
+Punch Verification Method,طريقة التحقق عند التسجيل
+Punch accepted,تم قبول البصمة
+Punch method is 'device only': the face check will not be applied to punches.,طريقة البصمة «الجهاز فقط»: لن يتم فحص الوجه عند البصمة.
+Punch type is missing; create the punch manually instead.,نوع البصمة غير موجود؛ أنشئ البصمة يدويًا بدلًا من ذلك.
+Punches,الحركات
+Punches of the Day,بصمات اليوم
+Reason,السبب
+Reason / Work Done,السبب / العمل المنجز
+Recalculate,إعادة الحساب
+Registration Requests,طلبات التسجيل
+Reject,رفض
+Reject Request,رفض الطلب
+Rejected,مرفوض
+Rejected Punches,الحركات المرفوضة
+Rejection Reason,سبب الرفض
+Reports,التقارير
+Request,طلب
+Request Type,نوع الطلب
+Request approved,تم قبول الطلب
+Request rejected,تم رفض الطلب
+Requested Check-in Time,وقت الحضور المطلوب
+Requested Check-out Time,وقت الانصراف المطلوب
+Requests,الطلبات
+Require Face Verification,إجبار التحقق من الوجه
+Require Presence Inside Location,إجبار التواجد داخل الموقع
+Reset Face,إعادة تعيين الوجه
+Reset Password,إعادة تعيين كلمة المرور
+Review Status,حالة المراجعة
+Reviewed By,تمت المراجعة بواسطة
+Reviewed On,تاريخ المراجعة
+Row {0}: location {1} is listed twice.,الصف {0}: الموقع {1} مكرر.
+"Row {0}: set both shift start and end for {1}, or mark it as a day off.",الصف {0}: حدد بداية ونهاية الوردية ليوم {1}، أو اجعله يوم إجازة.
+Row {0}: shift start and end cannot be the same.,الصف {0}: بداية ونهاية الوردية لا يمكن أن تتطابقا.
+Row {0}: {1} is listed twice.,الصف {0}: {1} مكرر.
+Saturday,السبت
+Save a Photo With Every Punch,حفظ صورة مع كل حركة
+"Set the new shift start and end, or mark the period as a day off.",حدد بداية ونهاية الوردية الجديدة، أو اعتبر الفترة إجازة.
+Settings,الإعدادات
+Setup,الإعداد
+Shift & Locations,الدوام والمواقع
+Shift End,نهاية الدوام
+Shift Plan,خطة الدوام
+Shift Plan Name,اسم خطة الدوام
+Shift Plans,خطط الدوام
+Shift Start,بداية الدوام
+"Shift Start: once the grace period is exceeded, late minutes are counted from the shift start. After Grace: only the minutes beyond the grace period are counted.",بداية الدوام: بعد تجاوز فترة السماح تُحسب الدقائق من بداية الدوام. بعد السماح: تُحسب الدقائق الزائدة عن فترة السماح فقط.
+Shift start and end cannot be the same.,بداية ونهاية الوردية لا يمكن أن تتطابقا.
+Sick,مرضية
+Similarity Score (lower = more similar),درجة التشابه (أقل = أشبه)
+Source,المصدر
+Status,الحالة
+Status & Activation,الحالة والتفعيل
+Sunday,الأحد
+Superseded by a newer request,تم استبداله بطلب أحدث
+Sync Punches With ERPNext,مزامنة الحركات مع ERPNext
+Target,موجه إلى
+The employee will have to activate again with a new code. Continue?,الموظف هيحتاج يفعّل حسابه تاني بكود جديد. متابعة؟
+The enrolled face will be deleted. The employee must enroll again. Continue?,هيتم حذف الوجه المسجّل والموظف لازم يسجّله من جديد. متابعة؟
+The face matches another employee. Approve anyway?,الوجه مطابق لموظف آخر. اعتماد على أي حال؟
+The face matches employee {0}. Review the photos; approve only if this is not a duplicate account.,الوجه مطابق للموظف {0}. راجع الصور، ولا تعتمد إلا لو الحساب مش مكرر.
+"This employee is Active but has no password yet, so they cannot log in. Use 'Reset Password' to issue an activation code.",الموظف نشط لكن مالوش كلمة مرور، فمش هيقدر يدخل. استخدم «إعادة تعيين كلمة المرور» لإصدار كود تفعيل.
+This group has no locations: employees using it will not be able to punch (unless 'anywhere' is allowed).,المجموعة دي مفيهاش مواقع: الموظفين عليها مش هيقدروا يبصموا (إلا لو «من أي مكان» مسموح).
+This period overlaps another leave request: {0},الفترة دي متداخلة مع طلب إجازة آخر: {0}
+This record was already reviewed.,السجل ده اتراجع قبل كده.
+This request has already been reviewed.,الطلب ده اتراجع قبل كده.
+Thursday,الخميس
+Time,الوقت
+Times,الأوقات
+Title,العنوان
+To Date,إلى تاريخ
+To Date cannot be before From Date.,تاريخ النهاية لا يمكن أن يسبق تاريخ البداية.
+To Time,إلى الساعة
+To link with payroll and leaves in ERPNext (optional),للربط مع الرواتب والإجازات في ERPNext (اختياري)
+Token,Token
+Token Expires,انتهاء الجلسة
+Too Soon,مبكر جداً
+Training,تدريب
+Tuesday,الثلاثاء
+Unlock Account,فك إيقاف الحساب
+Unpaid,بدون راتب
+Unregistered Device,جهاز غير مسجّل
+Use My Current Position,استخدم موقعي الحالي
+Use the point tool and pick the place; the coordinates fill in automatically,اضغط على أداة النقطة وحدد المكان، وسيتم ملء الإحداثيات تلقائياً
+Used by the employee to log in to the app (usually the national / residence ID),يستخدمه الموظف للدخول للتطبيق (عادةً رقم الإقامة / الهوية)
+Username,اسم المستخدم
+Username is required and cannot contain spaces.,اسم المستخدم مطلوب ولا يجوز أن يحتوي على مسافات.
+Username is too long.,اسم المستخدم طويل جدًا.
+Verification Data,بيانات التحقق
+View,عرض
+Warning: the face matches this employee,تحذير: الوجه مطابق لهذا الموظف
+Warning: this face matches employee <b>{0}</b> (score {1}). Compare the photos before approving.,تنبيه: الوجه ده مطابق للموظف <b>{0}</b> (النتيجة {1}). قارن الصور قبل الاعتماد.
+Weak GPS,GPS ضعيف
+Wednesday,الأربعاء
+Weekdays,أيام الأسبوع
+Work,عمل
+Work Mission,مهمة عمل
+Worked Hours,ساعات العمل
+You are not permitted to do this.,غير مسموح لك بتنفيذ ده.
+Your punch at {0} was accepted by HR.,تم قبول بصمتك الخاصة بـ {0} من الموارد البشرية.
+Your {0} request was approved.,تم قبول طلب {0} الخاص بك.
+Your {0} request was rejected.,تم رفض طلب {0} الخاص بك.
+Your {0} request was rejected. {1},تم رفض طلب {0} الخاص بك. {1}
+check-in,الحضور
+check-out,الانصراف
+device,بصمة الجهاز فقط
+face,الوجه
+"face: a face capture on every punch (strongest). face_or_device: the employee chooses. device: only checks the bound phone, not the employee's identity.",الوجه: صورة وجه عند كل حركة (الأقوى). الوجه أو بصمة الجهاز: يختار الموظف. بصمة الجهاز فقط: يتحقق من قفل الجوال وليس من هوية الموظف.
+face_or_device,الوجه أو بصمة الجهاز
+justification,التبرير
+leave,الإجازة
+overtime,العمل الإضافي
+permission,الإذن
+{0} cannot be in the future.,{0} لا يمكن أن يكون في المستقبل.
+{0} request approved,تم قبول طلب {0}
+{0} request rejected,تم رفض طلب {0}

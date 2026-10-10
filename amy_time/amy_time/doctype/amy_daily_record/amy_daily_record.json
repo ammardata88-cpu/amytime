@@ -1,0 +1,238 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-10 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "department",
+  "date",
+  "weekday",
+  "cb1",
+  "status",
+  "shift_plan",
+  "is_off_day",
+  "sb_t",
+  "shift_start",
+  "shift_end",
+  "first_in",
+  "last_out",
+  "cb2",
+  "worked_hours",
+  "late_minutes",
+  "early_leave_minutes",
+  "permission_minutes",
+  "overtime_minutes",
+  "punches_count",
+  "sb_n",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Amy Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "read_only": 1,
+   "in_list_view": 1,
+   "fetch_from": "employee.full_name"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "fetch_from": "employee.department"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "weekday",
+   "fieldtype": "Data",
+   "label": "Day",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nPresent\nLate\nIncomplete\nAbsent\nOff Day\nOn Leave",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "shift_plan",
+   "fieldtype": "Link",
+   "label": "Shift Plan",
+   "options": "Amy Shift Plan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_off_day",
+   "fieldtype": "Check",
+   "label": "Day Off",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "sb_t",
+   "fieldtype": "Section Break",
+   "label": "Times"
+  },
+  {
+   "fieldname": "shift_start",
+   "fieldtype": "Time",
+   "label": "Shift Start",
+   "read_only": 1
+  },
+  {
+   "fieldname": "shift_end",
+   "fieldtype": "Time",
+   "label": "Shift End",
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_in",
+   "fieldtype": "Datetime",
+   "label": "First Check-in",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_out",
+   "fieldtype": "Datetime",
+   "label": "Last Check-out",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "worked_hours",
+   "fieldtype": "Float",
+   "label": "Worked Hours",
+   "read_only": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "late_minutes",
+   "fieldtype": "Int",
+   "label": "Late Minutes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "early_leave_minutes",
+   "fieldtype": "Int",
+   "label": "Early-leave Minutes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "permission_minutes",
+   "fieldtype": "Int",
+   "label": "Permission Minutes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "overtime_minutes",
+   "fieldtype": "Int",
+   "label": "Approved Overtime (min)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "punches_count",
+   "fieldtype": "Int",
+   "label": "Punch Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_n",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-10 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Amy Time",
+ "name": "Amy Daily Record",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "date",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "document_type": "Document",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "title_field": "employee_name",
+ "show_title_field_in_link": 1
+}
