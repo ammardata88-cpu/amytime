@@ -19,6 +19,7 @@ frappe = ">=15.0.0,<17.0.0"
 erpnext = ">=15.0.0,<17.0.0"
 
 [tool.ruff]
+extend-exclude = ["dev/bench"]
 line-length = 110
 target-version = "py310"
 

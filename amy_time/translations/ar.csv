@@ -16,6 +16,7 @@ Absence,غياب
 Absent,غائب
 Absent Days,أيام الغياب
 Accept as Punch,اعتماد كبصمة
+Accept punch,قبول البصمة
 Accepted,مقبول
 Accepted from rejected punch {0} ({1}),تم القبول من البصمة المرفوضة {0} ({1})
 Accounting,المحاسبة
@@ -30,6 +31,7 @@ Activation code: <b style='font-size:1.3em;letter-spacing:2px'>{0}</b> — give 
 Active,نشط
 Active Contract,العقد الساري
 Active contract. To change the salary create a new contract from the new start date.,عقد ساري. لتغيير الراتب أنشئ عقدًا جديدًا من تاريخ البداية الجديد.
+Active employees,الموظفون النشطون
 Add a leave allocation or an adjustment instead of editing the ledger by hand.,أضف تخصيص إجازة أو تعديل بدل تعديل السجل يدويًا.
 Address,العنوان
 Adjustment,تعديل
@@ -137,6 +139,7 @@ Applies To,تنطبق على
 Apply to Saudi Nationals Only,للسعوديين فقط
 Approve,اعتماد
 Approve Run,اعتماد التشغيل
+Approve even if the face looks like another employee,اعتماد حتى لو الوجه يشبه موظفًا آخر
 Approve every draft slip? The employees are notified.,اعتماد كل القسائم المسودة؟ هيوصل إشعار للموظفين.
 Approved,معتمد
 Approved By,اعتمد بواسطة
@@ -164,6 +167,7 @@ Bind Employee To One Device,ربط الموظف بجهاز واحد
 Blocked,محظور
 CV,السيرة الذاتية
 Calculation Notes,ملاحظات الحساب
+Cancel,إلغاء
 Cancel Run,إلغاء التشغيل
 Cancel the journal entry {0} in the accounts as well.,ألغِ قيد اليومية {0} في الحسابات كمان.
 Cancel this run and its slips?,إلغاء التشغيل ده وقسائمه؟
@@ -183,6 +187,7 @@ Closed,مغلق
 Closing Date,تاريخ الإغلاق
 Comment,تعليق
 Company,الشركة
+Completed,مكتمل
 Component,المكوّن
 Components,المكوّنات
 Conference,مؤتمر
@@ -191,6 +196,7 @@ Contract,عقد
 Contract Type,نوع العقد
 Contract lines must be earnings; {0} is a deduction.,سطور العقد لازم تكون استحقاقات؛ {0} استقطاع.
 Contracts,العقود
+Contracts ending in 30 days,عقود تنتهي خلال 30 يومًا
 Coordinates,الإحداثيات
 Cost Center,مركز التكلفة
 Could not read your position. Allow location access and try again.,تعذّر تحديد موقعك. اسمح بالوصول للموقع وحاول تاني.
@@ -201,6 +207,7 @@ Counts for Social Insurance,يدخل في أساس التأمينات
 Create Employee,إنشاء موظف
 Create an approved punch at the original time?,إنشاء بصمة معتمدة في وقتها الأصلي؟
 Create an employee file for this applicant?,إنشاء ملف موظف لهذا المتقدم؟
+Create employee,إنشاء موظف
 Created Punch,الحركة المنشأة
 Daily Records,السجلات اليومية
 Date,التاريخ
@@ -343,6 +350,7 @@ Gender,الجنس
 General,عام
 General Rules,القواعد العامة
 Generate Slips,إنشاء القسائم
+Generate slips,توليد القسائم
 Generate the slips first.,أنشئ القسائم الأول.
 Geolocation is not available in this browser.,تحديد الموقع غير متاح في هذا المتصفح.
 Goal / KPI,الهدف / المؤشر
@@ -426,6 +434,7 @@ Manual,يدوي
 Map,الخريطة
 Marital Status,الحالة الاجتماعية
 Mark as Paid,تأكيد الدفع
+Mark as paid,تأكيد الصرف
 Marriage,زواج
 "Marriage, Hajj",الزواج، الحج
 Married,متزوج
@@ -465,12 +474,14 @@ New Activation Code,كود تفعيل جديد
 New Contract,عقد جديد
 New Shift End,نهاية الدوام الجديد
 New Shift Start,بداية الدوام الجديد
+New activation code,كود تفعيل جديد
 No Face,لا يوجد وجه
 No Location,لا يوجد موقع
 None,لا يوجد
 Not Allowed,غير مسموح
 Not Enrolled,غير مسجّل
 "Not enough {0} balance: available {1}, requested {2}.",رصيد {0} غير كافي: المتاح {1}، والمطلوب {2}.
+Not found,غير موجود
 Note,ملاحظة
 Note / Reason,ملاحظة / سبب
 Notes,ملاحظات
@@ -533,10 +544,15 @@ Payroll Rules,قواعد الرواتب
 Payroll Run,تشغيل الرواتب
 Payroll Runs,تشغيل الرواتب
 Payroll payment {0},دفع رواتب {0}
+Payroll runs in progress,مسيرات رواتب جارية
 Payroll {0},رواتب {0}
 Penalty,نوع الجزاء
 Pending,قيد الانتظار
 Pending Activation,بانتظار التفعيل
+Pending attendance requests,طلبات حضور معلّقة
+Pending leave requests,طلبات إجازة معلّقة
+Pending overtime,إضافي معلّق
+Pending registrations,تسجيلات معلّقة
 People,الأفراد
 Per Minute,بالدقيقة
 Per Minute deducts late + early-leave minutes at the daily rate / working minutes,بالدقيقة: يخصم دقائق التأخير والانصراف المبكر بمعدل اليوم ÷ دقائق العمل
@@ -592,6 +608,7 @@ Reject,رفض
 Reject Request,رفض الطلب
 Rejected,مرفوض
 Rejected Punches,الحركات المرفوضة
+Rejected punches to review,بصمات مرفوضة للمراجعة
 Rejection Reason,سبب الرفض
 Remarks,ملاحظات
 Repaying,قيد السداد
@@ -610,6 +627,8 @@ Require Presence Inside Location,إجبار التواجد داخل الموقع
 Requires a Supporting Document,يتطلب مستنداً داعماً
 Reset Face,إعادة تعيين الوجه
 Reset Password,إعادة تعيين كلمة المرور
+Reset face,إعادة تعيين الوجه
+Reset password,إعادة تعيين كلمة المرور
 Resignation,استقالة
 Result,النتيجة
 Retirement / Force Majeure / Special Case,تقاعد / قوة قاهرة / حالة خاصة
@@ -725,6 +744,7 @@ The structure has no basic salary line.,الهيكل مفيهوش سطر رات�
 The structure needs a basic salary line.,الهيكل لازم فيه سطر راتب أساسي.
 There are no draft slips to approve.,مفيش قسائم مسودة للاعتماد.
 These slips have a negative net pay: {0},القسائم دي صافيها بالسالب: {0}
+This action is not available in the current status.,هذا الإجراء غير متاح في الحالة الحالية.
 "This employee is Active but has no password yet, so they cannot log in. Use 'Reset Password' to issue an activation code.",الموظف نشط لكن مالوش كلمة مرور، فمش هيقدر يدخل. استخدم «إعادة تعيين كلمة المرور» لإصدار كود تفعيل.
 This group has no locations: employees using it will not be able to punch (unless 'anywhere' is allowed).,المجموعة دي مفيهاش مواقع: الموظفين عليها مش هيقدروا يبصموا (إلا لو «من أي مكان» مسموح).
 This item was already applied in slip {0}.,البند ده اتطبق بالفعل في القسيمة {0}.
@@ -733,6 +753,7 @@ This penalty was already deducted in slip {0}.,الجزاء ده اتخصم با
 This period overlaps another leave request: {0},الفترة دي متداخلة مع طلب إجازة آخر: {0}
 This record was already reviewed.,السجل ده اتراجع قبل كده.
 This request has already been reviewed.,الطلب ده اتراجع قبل كده.
+This status change is not allowed from here.,تغيير الحالة هذا غير مسموح من هنا.
 Thursday,الخميس
 Time,الوقت
 Times,الأوقات
@@ -754,8 +775,10 @@ Training,تدريب
 Treat Incomplete Days as Present,اعتبار اليوم الناقص حضوراً
 Tuesday,الثلاثاء
 Type,النوع
+Unknown action.,إجراء غير معروف.
 Unknown salary component {0}.,مكوّن راتب غير معروف {0}.
 Unlock Account,فك إيقاف الحساب
+Unlock account,فك قفل الحساب
 Unpaid,بدون راتب
 Unpaid Leave Days,أيام الإجازة بدون أجر
 "Unpaid or part-paid days, expressed as full days of salary",الأيام بدون أجر أو بأجر جزئي، محسوبة كأيام راتب كاملة
@@ -796,7 +819,9 @@ Worked Hours,ساعات العمل
 Working Hours per Day,ساعات العمل اليومية
 Working Hours per Day must be between 1 and 24.,ساعات العمل اليومية لازم تكون بين 1 و24.
 Year,السنة
+You are not permitted to access {0}.,لا تملك صلاحية الوصول إلى {0}.
 You are not permitted to do this.,غير مسموح لك بتنفيذ ده.
+You are not permitted to use the HR screen.,لا تملك صلاحية استخدام شاشة الموارد البشرية.
 Your punch at {0} was accepted by HR.,تم قبول بصمتك الخاصة بـ {0} من الموارد البشرية.
 Your salary slip for {0} is ready. Net pay: {1}.,قسيمة راتبك لشهر {0} جاهزة. صافي الراتب: {1}.
 Your {0} request was approved.,تم قبول طلب {0} الخاص بك.

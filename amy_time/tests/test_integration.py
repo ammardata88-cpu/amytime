@@ -86,3 +86,44 @@ class TestAmyHR(_Base):
 		for name in frappe.get_all("Report", filters={"module": "Amy Time"}, pluck="name"):
 			result = run(name, filters={"from_date": "2026-11-01", "to_date": "2026-11-30", "year": 2026, "month": "11"})
 			self.assertIn("columns", result)
+
+
+class TestAdminApi(_Base):
+	"""The external HR screen (/amy-hr) talks to these endpoints; Frappe permissions must still apply."""
+
+	def test_bootstrap_and_dashboard(self):
+		from amy_time import admin_api
+
+		boot = admin_api.bootstrap(lang="en")
+		self.assertTrue(boot["groups"])
+		self.assertIn("Amy Employee", [i["doctype"] for g in boot["groups"] for i in g["items"]])
+		self.assertTrue(admin_api.dashboard()["tiles"])
+
+	def test_only_amy_doctypes_are_reachable(self):
+		from amy_time import admin_api
+
+		for fn, kwargs in (
+			(admin_api.get_doc, {"doctype": "User", "name": "Administrator"}),
+			(admin_api.list_docs, {"doctype": "User"}),
+			(admin_api.search_link, {"doctype": "DocType", "txt": "x"}),
+		):
+			self.assertRaises(frappe.exceptions.DoesNotExistError, fn, **kwargs)
+
+	def test_unregistered_actions_are_refused(self):
+		from amy_time import admin_api
+
+		emp = _employee("Admin API Test", "Saudi")
+		self.assertRaises(frappe.PermissionError, admin_api.run_action, "Amy Employee", emp, method="leave_summary")
+		self.assertRaises(frappe.PermissionError, admin_api.run_action, "Amy Employee", emp, method="__init__")
+		self.assertRaises(frappe.PermissionError, admin_api.run_action, "Amy Salary Slip", "x", status="Paid")
+
+	def test_draft_call_does_not_save(self):
+		from amy_time import admin_api
+
+		emp = _employee("Draft Test", "Saudi")
+		doc = admin_api.new_doc("Amy Employment Contract", defaults={"employee": emp})["doc"]
+		doc.update({"start_date": "2026-01-01", "contract_type": "Open Ended",
+					"salary_structure": frappe.db.get_value("Amy Salary Structure", {}, "name")})
+		out = admin_api.call_draft("Amy Employment Contract", doc, "fill_from_structure", {"basic": 5000})["doc"]
+		self.assertGreaterEqual(len(out["lines"]), 2)
+		self.assertFalse(frappe.db.exists("Amy Employment Contract", {"employee": emp}))
