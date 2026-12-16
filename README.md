@@ -87,6 +87,7 @@ bench restart
 python3 dev/gen_doctypes.py        # يعيد توليد الملفات
 python3 dev/check_metadata.py      # فحص ثابت للـ metadata
 python3 dev/check_translations.py # كل نص له ترجمة عربية
+bench --site <site> run-tests --app amy_time   # اختبارات تكامل حقيقية (v15 و v16)
 python3 -m unittest amy_time.tests.test_logic amy_time.tests.test_hr -v
 (cd dev/smoke && npm i && node smoke.js)   # اختبار jsdom للبوابة
 ```
@@ -95,12 +96,12 @@ python3 -m unittest amy_time.tests.test_logic amy_time.tests.test_hr -v
 
 ## قيود معروفة / Limitations
 
-- لم يُجرَّب على bench حي بعد؛ التوافق مع v15/v16 مبني على اختيار واجهات متوافقة — شغّل `bench migrate` على موقع تجريبي أولًا.
+- جُرِّب فعليًا على Frappe/ERPNext **v15.131** و **v16.66** (تثبيت، إجازات، رواتب، نهاية خدمة، تقارير، بوابة الموظف عبر HTTP، قيود يومية) — ومع ذلك شغّل `bench migrate` على موقع تجريبي أولًا.
 - في v16 قد لا يظهر الـ Workspace في الشريط الجانبي تلقائيًا؛ افتح `/app/amy-time`.
 - مطابقة الوجه **بدون liveness detection** (لا تمنع صورة مطبوعة)؛ اعتمد على ربط الجهاز + GPS كطبقات إضافية.
 - لا يوجد service worker (البوابة تحتاج اتصالًا).
 - لم تُنقل بعد: Console و WebAuthn و Login Throttle (مرحلة ثانية).
-- **الرواتب والإجازات لم تُجرَّب على bench حي**؛ المنطق المحاسبي مغطى باختبارات وحدة (حسابات نقية) لكن راجع قسيمة وقيد تجريبيين قبل الاعتماد على الإنتاج.
+- راجع قسيمة وقيد تجريبيين على بياناتك قبل الاعتماد على الرواتب في الإنتاج؛ حسابات الحساب الحسابي مغطاة باختبارات وحدة وتكامل.
 - لا يوجد تصدير ملف بنك (WPS)؛ تغيير الراتب في منتصف الشهر يُطبَّق بالعقد الساري آخر الفترة؛ مرفقات الإجازة صور فقط (JPG/PNG).
 - الإشعارات تُخزَّن بلغة مستخدم HR وقت الاعتماد.
 

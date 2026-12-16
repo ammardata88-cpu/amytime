@@ -18,11 +18,13 @@ PENDING_OR_APPROVED = ["Pending", "Approved"]
 # ledger
 # ---------------------------------------------------------------------------
 def balance(employee: str, leave_type: str, on_date=None) -> float:
-	filters = {"employee": employee, "leave_type": leave_type}
+	# plain SQL: aggregate strings in get_all("fields") are rejected by Frappe v16
+	sql = "select coalesce(sum(days), 0) from `tabAmy Leave Ledger Entry` where employee = %s and leave_type = %s"
+	values = [employee, leave_type]
 	if on_date:
-		filters["posting_date"] = ["<=", getdate(on_date)]
-	rows = frappe.get_all("Amy Leave Ledger Entry", filters=filters, fields=["sum(days) as total"])
-	return flt(rows[0].total) if rows else 0.0
+		sql += " and posting_date <= %s"
+		values.append(getdate(on_date))
+	return flt(frappe.db.sql(sql, values)[0][0])
 
 
 def post_entry(employee, leave_type, days, entry_type, posting_date=None, reference=None, remarks=None):

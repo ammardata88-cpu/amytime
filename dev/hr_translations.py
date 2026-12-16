@@ -144,4 +144,7 @@ HR_EXTRA_AR = {
     "{0} is limited to {1} days a year; already used or requested: {2}.": "{0} محدودة بـ {1} يوم في السنة؛ المستخدم أو المطلوب سابقًا: {2}.",
     "{0} is only available for {1} employees.": "{0} متاحة للموظفين ({1}) فقط.",
     "{0} requires a supporting document.": "{0} تتطلب مستندًا داعمًا.",
+    "{0}: {1} is a group account. Choose a ledger account.": "{0}: ‏{1} حساب مجمّع. اختر حسابًا تفصيليًا.",
+    "{0}: {1} belongs to another company.": "{0}: ‏{1} يتبع شركة أخرى.",
+    "{0}: {1} is a {2} account and needs a party on every entry. Choose an ordinary liability / asset account (for example a Salaries Payable account of no special type).": "{0}: ‏{1} حساب من نوع {2} ويحتاج طرفًا في كل قيد. اختر حساب التزام/أصل عادي (مثل حساب رواتب مستحقة بدون نوع خاص).",
 }

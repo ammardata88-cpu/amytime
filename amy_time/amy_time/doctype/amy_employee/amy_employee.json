@@ -562,8 +562,8 @@
  "states": [],
  "track_changes": 1,
  "document_type": "Document",
- "autoname": "format:AME-{#####}",
- "naming_rule": "Expression",
+ "autoname": "AME-.#####",
+ "naming_rule": "Expression (old style)",
  "title_field": "full_name",
  "show_title_field_in_link": 1,
  "search_fields": "full_name,username,employee_no"

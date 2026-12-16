@@ -161,8 +161,8 @@
  "states": [],
  "track_changes": 1,
  "document_type": "Document",
- "autoname": "format:AJA-{#####}",
- "naming_rule": "Expression",
+ "autoname": "AJA-.#####",
+ "naming_rule": "Expression (old style)",
  "title_field": "applicant_name",
  "show_title_field_in_link": 1
 }

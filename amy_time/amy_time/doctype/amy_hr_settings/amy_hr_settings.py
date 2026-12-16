@@ -26,3 +26,23 @@ class AmyHRSettings(Document):
 					   if not self.get(f)]
 			if missing:
 				frappe.throw(_("Set the company, salary expense account and payroll payable account."))
+		self._check_accounts()
+
+	def _check_accounts(self):
+		"""Accounts of type Receivable / Payable force a party on every journal row, which payroll does not have."""
+		fields = ("salary_expense_account", "payroll_payable_account", "gosi_payable_account",
+				  "advance_account", "other_deductions_account", "bank_account")
+		for field in fields:
+			account = self.get(field)
+			if not account:
+				continue
+			row = frappe.db.get_value("Account", account, ["company", "is_group", "account_type"], as_dict=True)
+			if not row:
+				continue
+			label = self.meta.get_label(field)
+			if row.is_group:
+				frappe.throw(_("{0}: {1} is a group account. Choose a ledger account.").format(label, account))
+			if self.company and row.company != self.company:
+				frappe.throw(_("{0}: {1} belongs to another company.").format(label, account))
+			if row.account_type in ("Receivable", "Payable"):
+				frappe.throw(_("{0}: {1} is a {2} account and needs a party on every entry. Choose an ordinary liability / asset account (for example a Salaries Payable account of no special type).").format(label, account, row.account_type))  # noqa: E501

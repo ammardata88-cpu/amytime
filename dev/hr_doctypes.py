@@ -68,7 +68,7 @@ add("Amy Custody Item", "عهدة", [
     F("issued_on", "Date", "Issued On", "تاريخ التسليم", default="Today"),
     F("returned_on", "Date", "Returned On", "تاريخ الإرجاع"),
     status_field(["Issued", "Returned", "Lost"], "Issued"),
-], autoname="format:ACU-{#####}", naming_rule="Expression", title_field="employee_name")
+], autoname="ACU-.#####", naming_rule="Expression (old style)", title_field="employee_name")
 
 # --- Settings -----------------------------------------------------------------------
 add("Amy HR Settings", "إعدادات الموارد البشرية", [
@@ -181,7 +181,7 @@ add("Amy Leave Allocation", "تخصيص إجازة", [
     F("source", "Select", "Source", "المصدر", options="Manual\nAutomatic\nOpening Balance", default="Manual",
       read_only=True, opts_ar={"Manual": "يدوي", "Automatic": "تلقائي", "Opening Balance": "رصيد افتتاحي"}),
     F("remarks", "Small Text", "Remarks", "ملاحظات"),
-], autoname="format:ALA-{YY}-{#####}", naming_rule="Expression", title_field="employee_name")
+], autoname="ALA-.YY.-.#####", naming_rule="Expression (old style)", title_field="employee_name")
 
 add("Amy Leave Ledger Entry", "حركة رصيد إجازة", [
     F("employee", "Link", "Employee", "الموظف", options="Amy Employee", reqd=True, in_list_view=True,
@@ -256,7 +256,7 @@ add("Amy Employment Contract", "عقد عمل", [
     F("attachment", "Attach", "Signed Contract", "العقد الموقّع"),
     F("notes", "Small Text", "Notes", "ملاحظات"),
     F("approved_by", "Link", "Activated By", "فُعّل بواسطة", options="User", read_only=True),
-], autoname="format:AEC-{YY}-{#####}", naming_rule="Expression", title_field="employee_name", roles=HR_MANAGERS)
+], autoname="AEC-.YY.-.#####", naming_rule="Expression (old style)", title_field="employee_name", roles=HR_MANAGERS)
 
 # --- Deductions & additions --------------------------------------------------------------------
 add("Amy Employee Advance", "سلفة موظف", [
@@ -275,7 +275,7 @@ add("Amy Employee Advance", "سلفة موظف", [
     CB("cb2"),
     F("reason", "Small Text", "Reason", "السبب"),
     F("approved_by", "Link", "Reviewed By", "تمت المراجعة بواسطة", options="User", read_only=True),
-], autoname="format:AEA-{YY}-{#####}", naming_rule="Expression", title_field="employee_name", roles=HR_MANAGERS)
+], autoname="AEA-.YY.-.#####", naming_rule="Expression (old style)", title_field="employee_name", roles=HR_MANAGERS)
 
 add("Amy Penalty", "جزاء", [
     *emp_block(),
@@ -291,7 +291,7 @@ add("Amy Penalty", "جزاء", [
     F("applied_in_slip", "Link", "Deducted In Slip", "خُصم في القسيمة", options="Amy Salary Slip",
       read_only=True, no_copy=True),
     F("approved_by", "Link", "Reviewed By", "تمت المراجعة بواسطة", options="User", read_only=True),
-], autoname="format:APN-{YY}-{#####}", naming_rule="Expression", title_field="employee_name", roles=HR_MANAGERS)
+], autoname="APN-.YY.-.#####", naming_rule="Expression (old style)", title_field="employee_name", roles=HR_MANAGERS)
 
 add("Amy Additional Salary", "راتب إضافي", [
     *emp_block(),
@@ -305,7 +305,7 @@ add("Amy Additional Salary", "راتب إضافي", [
     F("reason", "Small Text", "Reason", "السبب"),
     F("applied_in_slip", "Link", "Applied In Slip", "طُبّق في القسيمة", options="Amy Salary Slip",
       read_only=True, no_copy=True),
-], autoname="format:AAS-{YY}-{#####}", naming_rule="Expression", title_field="employee_name", roles=HR_MANAGERS)
+], autoname="AAS-.YY.-.#####", naming_rule="Expression (old style)", title_field="employee_name", roles=HR_MANAGERS)
 
 # --- Payroll -----------------------------------------------------------------------------------------
 add("Amy Salary Slip Line", "سطر قسيمة راتب", [
@@ -351,7 +351,7 @@ add("Amy Salary Slip", "قسيمة راتب", [
     F("warnings", "Small Text", "Warnings", "تنبيهات", read_only=True),
     F("adjustment_refs", "Long Text", "Adjustment References", "مراجع التسويات", hidden=True, read_only=True,
       no_copy=True),
-], autoname="format:ASS-{YY}{MM}-{#####}", naming_rule="Expression", title_field="employee_name",
+], autoname="ASS-.YY.MM.-.#####", naming_rule="Expression (old style)", title_field="employee_name",
     sort_field="start_date", roles=HR_MANAGERS)
 
 add("Amy Payroll Run", "تشغيل رواتب", [
@@ -378,7 +378,7 @@ add("Amy Payroll Run", "تشغيل رواتب", [
     CB("cb_acc"),
     F("payment_entry", "Data", "Payment Journal Entry", "قيد الدفع", read_only=True, no_copy=True),
     F("notes", "Small Text", "Notes", "ملاحظات"),
-], autoname="format:APR-{year}-{month}-{##}", naming_rule="Expression", title_field="title",
+], autoname="APR-.{year}.-.{month}.-.##", naming_rule="Expression (old style)", title_field="title",
     sort_field="start_date", roles=HR_MANAGERS)
 
 # --- End of service ----------------------------------------------------------------------------------
@@ -415,7 +415,7 @@ add("Amy End of Service", "نهاية خدمة", [
     CB("cb_status"),
     F("calculation_notes", "Small Text", "Calculation Notes", "ملاحظات الحساب", read_only=True),
     F("approved_by", "Link", "Approved By", "اعتمد بواسطة", options="User", read_only=True),
-], autoname="format:AEOS-{YYYY}-{#####}", naming_rule="Expression", title_field="employee_name",
+], autoname="AEOS-.YYYY.-.#####", naming_rule="Expression (old style)", title_field="employee_name",
     roles=HR_MANAGERS)
 
 # --- Recruitment -----------------------------------------------------------------------------------------
@@ -430,7 +430,7 @@ add("Amy Job Opening", "وظيفة شاغرة", [
     F("closing_date", "Date", "Closing Date", "تاريخ الإغلاق"),
     SB("sb", "Description", "الوصف"),
     F("description", "Text Editor", "Job Description", "الوصف الوظيفي"),
-], autoname="format:AJO-{#####}", naming_rule="Expression", title_field="title")
+], autoname="AJO-.#####", naming_rule="Expression (old style)", title_field="title")
 
 add("Amy Job Applicant", "متقدم لوظيفة", [
     F("applicant_name", "Data", "Applicant Name", "اسم المتقدم", reqd=True, in_list_view=True),
@@ -449,7 +449,7 @@ add("Amy Job Applicant", "متقدم لوظيفة", [
     CB("cb_int"),
     F("employee", "Link", "Employee", "الموظف", options="Amy Employee", read_only=True, no_copy=True),
     F("interview_notes", "Small Text", "Interview Notes", "ملاحظات المقابلة"),
-], autoname="format:AJA-{#####}", naming_rule="Expression", title_field="applicant_name")
+], autoname="AJA-.#####", naming_rule="Expression (old style)", title_field="applicant_name")
 
 # --- Appraisal ------------------------------------------------------------------------------------------------
 add("Amy Appraisal Goal", "هدف تقييم", [
@@ -476,4 +476,4 @@ add("Amy Performance Appraisal", "تقييم أداء", [
     CB("cb_res"),
     F("strengths", "Small Text", "Strengths", "نقاط القوة"),
     F("improvements", "Small Text", "Areas to Improve", "نقاط التحسين"),
-], autoname="format:APA-{YY}-{#####}", naming_rule="Expression", title_field="employee_name", roles=HR_MANAGERS)
+], autoname="APA-.YY.-.#####", naming_rule="Expression (old style)", title_field="employee_name", roles=HR_MANAGERS)

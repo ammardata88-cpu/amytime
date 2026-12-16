@@ -204,8 +204,8 @@
  "states": [],
  "track_changes": 1,
  "document_type": "Document",
- "autoname": "format:APR-{year}-{month}-{##}",
- "naming_rule": "Expression",
+ "autoname": "APR-.{year}.-.{month}.-.##",
+ "naming_rule": "Expression (old style)",
  "title_field": "title",
  "show_title_field_in_link": 1
 }

@@ -137,8 +137,8 @@
  "states": [],
  "track_changes": 1,
  "document_type": "Document",
- "autoname": "format:AAS-{YY}-{#####}",
- "naming_rule": "Expression",
+ "autoname": "AAS-.YY.-.#####",
+ "naming_rule": "Expression (old style)",
  "title_field": "employee_name",
  "show_title_field_in_link": 1
 }

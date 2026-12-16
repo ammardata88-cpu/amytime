@@ -274,7 +274,7 @@ add("Amy Employee", "موظف", [
     F("face_descriptor", "Long Text", "Face Descriptor", "Face Descriptor", read_only=True, hidden=True,
       no_copy=True),
     *EMPLOYEE_HR_FIELDS,  # noqa: F821 (defined by hr_fields.py)
-], autoname="format:AME-{#####}", naming_rule="Expression", title_field="full_name",
+], autoname="AME-.#####", naming_rule="Expression (old style)", title_field="full_name",
     search_fields="full_name,username,employee_no")
 
 add("Amy Device", "جهاز", [
@@ -316,7 +316,7 @@ add("Amy Registration Request", "طلب تسجيل", [
     F("face_descriptor", "Long Text", "Face Descriptor", "Face Descriptor", read_only=True, hidden=True,
       no_copy=True),
     F("password_hash", "Data", "Password Hash", "تجزئة كلمة المرور", read_only=True, hidden=True, no_copy=True),
-], autoname="format:AMR-{YY}{MM}-{#####}", naming_rule="Expression", title_field="employee_name")
+], autoname="AMR-.YY.MM.-.#####", naming_rule="Expression (old style)", title_field="employee_name")
 
 # --- Punches --------------------------------------------------------------
 add("Amy Punch", "حركة بصمة", [
@@ -347,7 +347,7 @@ add("Amy Punch", "حركة بصمة", [
     SB("sb_erp", "ERPNext", "ERPNext"),
     F("employee_checkin", "Link", "Employee Checkin", "Employee Checkin", options="Employee Checkin",
       read_only=True),
-], autoname="format:AMP-{YY}{MM}-{#####}", naming_rule="Expression", title_field="employee_name",
+], autoname="AMP-.YY.MM.-.#####", naming_rule="Expression (old style)", title_field="employee_name",
     sort_field="punch_time")
 
 REJECT_REASONS = ["Face Mismatch", "No Face", "Face Not Enrolled", "Out Of Location", "No Location",
@@ -382,7 +382,7 @@ add("Amy Rejected Punch", "حركة مرفوضة", [
     F("longitude", "Float", "Longitude", "Longitude", read_only=True, precision="9"),
     F("accuracy_m", "Float", "GPS Accuracy (m)", "دقة GPS (م)", read_only=True),
     F("device_id", "Data", "Device ID", "معرف الجهاز", read_only=True),
-], autoname="format:AMX-{YY}{MM}-{#####}", naming_rule="Expression", title_field="employee_name")
+], autoname="AMX-.YY.MM.-.#####", naming_rule="Expression (old style)", title_field="employee_name")
 
 # --- Daily record ----------------------------------------------------------
 add("Amy Daily Record", "سجل يومي", [
@@ -427,7 +427,7 @@ add("Amy Time Change", "تغيير دوام", [
     status_field(["Approved", "Pending", "Rejected"], "Approved"),
     SB("sb"),
     F("reason", "Small Text", "Reason", "السبب"),
-], autoname="format:AMT-{YY}{MM}-{#####}", naming_rule="Expression", title_field="employee_name")
+], autoname="AMT-.YY.MM.-.#####", naming_rule="Expression (old style)", title_field="employee_name")
 
 # --- Requests ----------------------------------------------------------------
 LEAVE_TYPES = ["سنوية", "مرضية", "زواج", "وفاة", "وضع", "حج", "بدون راتب", "أخرى"]
@@ -468,7 +468,7 @@ add("Amy Leave Request", "طلب إجازة", [
       depends_on="needs_visa"),
     F("visa_months", "Int", "Visa Months", "أشهر التأشيرة", read_only=True, depends_on="needs_visa"),
     F("visa_fee", "Currency", "Visa Fee", "رسوم التأشيرة", read_only=True, depends_on="needs_visa"),
-], autoname="format:AML-{YY}{MM}-{#####}", naming_rule="Expression", title_field="employee_name")
+], autoname="AML-.YY.MM.-.#####", naming_rule="Expression (old style)", title_field="employee_name")
 
 PERM_TYPES = ["Personal", "Work", "Medical", "Assignment", "Work Mission", "Training", "Conference"]
 for _e, _a in zip(PERM_TYPES, ["شخصية", "عمل", "طبية", "تكليف", "مهمة عمل", "تدريب", "مؤتمر"], strict=True):
@@ -488,7 +488,7 @@ add("Amy Leave Permission", "استئذان", [
     CB("cb2"),
     status_field(APPROVAL, "Pending"),
     F("approved_by", "Link", "Reviewed By", "تمت المراجعة بواسطة", options="User", read_only=True),
-], autoname="format:AMQ-{YY}{MM}-{#####}", naming_rule="Expression", title_field="employee_name")
+], autoname="AMQ-.YY.MM.-.#####", naming_rule="Expression (old style)", title_field="employee_name")
 
 add("Amy Overtime Request", "طلب عمل إضافي", [
     *emp_block(),
@@ -500,7 +500,7 @@ add("Amy Overtime Request", "طلب عمل إضافي", [
     CB("cb2"),
     status_field(APPROVAL, "Pending"),
     F("approved_by", "Link", "Reviewed By", "تمت المراجعة بواسطة", options="User", read_only=True),
-], autoname="format:AMO-{YY}{MM}-{#####}", naming_rule="Expression", title_field="employee_name")
+], autoname="AMO-.YY.MM.-.#####", naming_rule="Expression (old style)", title_field="employee_name")
 
 add("Amy Checkout Request", "طلب انصراف", [
     *emp_block(),
@@ -513,7 +513,7 @@ add("Amy Checkout Request", "طلب انصراف", [
     status_field(APPROVAL, "Pending"),
     F("approved_by", "Link", "Reviewed By", "تمت المراجعة بواسطة", options="User", read_only=True),
     F("punch", "Link", "Created Punch", "الحركة المنشأة", options="Amy Punch", read_only=True),
-], autoname="format:AMC-{YY}{MM}-{#####}", naming_rule="Expression", title_field="employee_name")
+], autoname="AMC-.YY.MM.-.#####", naming_rule="Expression (old style)", title_field="employee_name")
 
 add("Amy Attendance Request", "طلب حضور", [
     *emp_block(),
@@ -526,7 +526,7 @@ add("Amy Attendance Request", "طلب حضور", [
     status_field(APPROVAL, "Pending"),
     F("approved_by", "Link", "Reviewed By", "تمت المراجعة بواسطة", options="User", read_only=True),
     F("punch", "Link", "Created Punch", "الحركة المنشأة", options="Amy Punch", read_only=True),
-], autoname="format:AMA-{YY}{MM}-{#####}", naming_rule="Expression", title_field="employee_name")
+], autoname="AMA-.YY.MM.-.#####", naming_rule="Expression (old style)", title_field="employee_name")
 
 JUST_TYPES = ["Late", "Absence", "Early Leave", "Missing Punch", "Other"]
 for _e, _a in zip(JUST_TYPES, ["تأخير", "غياب", "انصراف مبكر", "نسيان بصمة", "أخرى"], strict=True):
@@ -543,7 +543,7 @@ add("Amy Justification", "تبرير", [
     CB("cb2"),
     status_field(APPROVAL, "Pending"),
     F("approved_by", "Link", "Reviewed By", "تمت المراجعة بواسطة", options="User", read_only=True),
-], autoname="format:AMJ-{YY}{MM}-{#####}", naming_rule="Expression", title_field="employee_name")
+], autoname="AMJ-.YY.MM.-.#####", naming_rule="Expression (old style)", title_field="employee_name")
 
 add("Amy Notification", "إشعار", [
     F("title", "Data", "Title", "العنوان", reqd=True, in_list_view=True),
@@ -558,7 +558,7 @@ add("Amy Notification", "إشعار", [
       mandatory_depends_on="eval:doc.target=='Employee'"),
     F("is_active", "Check", "Active", "مفعل", default="1", in_list_view=True),
     F("posted_on", "Datetime", "Posted On", "تاريخ النشر", default="Now", in_list_view=True),
-], autoname="format:AMN-{YY}{MM}-{#####}", naming_rule="Expression", title_field="title",
+], autoname="AMN-.YY.MM.-.#####", naming_rule="Expression (old style)", title_field="title",
     sort_field="posted_on")
 
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hr_doctypes.py"),

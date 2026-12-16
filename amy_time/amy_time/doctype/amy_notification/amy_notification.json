@@ -122,8 +122,8 @@
  "states": [],
  "track_changes": 1,
  "document_type": "Document",
- "autoname": "format:AMN-{YY}{MM}-{#####}",
- "naming_rule": "Expression",
+ "autoname": "AMN-.YY.MM.-.#####",
+ "naming_rule": "Expression (old style)",
  "title_field": "title",
  "show_title_field_in_link": 1
 }

@@ -184,6 +184,15 @@ for name in doctypes:
 			if call not in methods:
 				bad(f"{name}: {slug}.js calls frm.call('{call}') but the controller has no such method")
 
+# ---------------------------------------------------------------- 3b. v16-safe queries
+AGG = re.compile(r'fields\s*=\s*\[[^\]]*"\s*(sum|max|min|avg|count)\s*\(', re.I)
+for root, _d, files in os.walk(APP):
+	for fn in files:
+		if fn.endswith(".py") and "tests" not in root and "patches" not in root:
+			text = open(os.path.join(root, fn), encoding="utf-8").read()
+			if AGG.search(text):
+				bad(f"{fn}: SQL aggregate inside get_all(fields=[...]) is rejected by Frappe v16; use frappe.db.sql")
+
 # ---------------------------------------------------------------- 4. translations
 tr_path = os.path.join(APP, "translations", "ar.csv")
 with open(tr_path, encoding="utf-8", newline="") as fh:
