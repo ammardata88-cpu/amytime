@@ -42,7 +42,17 @@
 			Annual: "سنوية", Sick: "مرضية", Marriage: "زواج", Bereavement: "وفاة", Maternity: "وضع", Hajj: "حج", Unpaid: "بدون راتب", Other: "أخرى",
 			Absence: "غياب", "Early Leave": "انصراف مبكر", "Missing Punch": "نسيان بصمة",
 			Monday: "الاثنين", Tuesday: "الثلاثاء", Wednesday: "الأربعاء", Thursday: "الخميس", Friday: "الجمعة", Saturday: "السبت", Sunday: "الأحد",
-			offline: "لا يوجد اتصال بالخادم. حاول مرة أخرى.", genericError: "حدث خطأ غير متوقع",
+			offline: "لا يوجد اتصال بالخادم. حاول مرة أخرى.", genericError: "حدث خطأ غير متوقع", pay: "راتبي", leaveBalance: "أرصدة الإجازات", payslips: "قسائم الراتب", noPayslips: "لا توجد قسائم راتب بعد",
+			netPay: "الصافي", grossPay: "الإجمالي", earnings: "الاستحقاقات", deductions: "الاستقطاعات", period: "الفترة", dayUnit: "يوم",
+			attachCert: "صورة المستند الداعم (JPG أو PNG)", certNeeded: "هذه الإجازة تحتاج مستنداً داعماً", noBalanceTypes: "لا توجد أرصدة",
+			close: "إغلاق", Paid: "مدفوع", Draft: "مسودة", "e.not_found": "غير موجود", daysCharged: "{n} يوم",
+			"Annual Leave": "الإجازة السنوية", "Sick Leave": "الإجازة المرضية", "Marriage Leave": "إجازة زواج", "Hajj Leave": "إجازة حج",
+			"Bereavement Leave - 1st Degree Relative": "إجازة وفاة (قريب درجة أولى)", "Bereavement Leave - 2nd Degree Relative": "إجازة وفاة (قريب درجة ثانية)",
+			"Maternity Leave": "إجازة وضع", "Leave Without Pay": "إجازة بدون راتب",
+			"Basic Salary": "الراتب الأساسي", "Housing Allowance": "بدل السكن", "Transportation Allowance": "بدل المواصلات", "Phone Allowance": "بدل الهاتف",
+			"Other Allowances": "بدلات أخرى", Bonus: "مكافأة", "Other Deduction": "استقطاع آخر", Overtime: "عمل إضافي", "Absence Deduction": "خصم غياب",
+			"Unpaid Leave Deduction": "خصم إجازة بدون راتب", "Late Deduction": "خصم تأخير", "Penalty Deduction": "خصم جزاء", "Advance Recovery": "سداد سلفة",
+			"Social Insurance (Employee Share)": "التأمينات الاجتماعية (حصة الموظف)", "Exit / Re-entry Visa Fee": "رسوم تأشيرة خروج وعودة",
 			"e.invalid_credentials": "اسم المستخدم أو كلمة المرور غير صحيحة", "e.locked": "الحساب موقوف مؤقتاً. حاول بعد {minutes} دقيقة",
 			"e.pending_approval": "حسابك بانتظار اعتماد الموارد البشرية", "e.inactive": "هذا الحساب غير نشط. تواصل مع الموارد البشرية",
 			"e.device_pending": "هذا الجهاز جديد وبانتظار الاعتماد من الموارد البشرية", "e.device_blocked": "هذا الجهاز محظور",
@@ -87,7 +97,10 @@
 			Annual: "Annual", Sick: "Sick", Marriage: "Marriage", Bereavement: "Bereavement", Maternity: "Maternity", Hajj: "Hajj", Unpaid: "Unpaid", Other: "Other",
 			Absence: "Absence", "Early Leave": "Early leave", "Missing Punch": "Missing punch",
 			Monday: "Monday", Tuesday: "Tuesday", Wednesday: "Wednesday", Thursday: "Thursday", Friday: "Friday", Saturday: "Saturday", Sunday: "Sunday",
-			offline: "Cannot reach the server. Try again.", genericError: "Something went wrong",
+			offline: "Cannot reach the server. Try again.", genericError: "Something went wrong", pay: "Pay & Leave", leaveBalance: "Leave balances", payslips: "Salary slips", noPayslips: "No salary slips yet",
+			netPay: "Net pay", grossPay: "Gross", earnings: "Earnings", deductions: "Deductions", period: "Period", dayUnit: "days",
+			attachCert: "Photo of the supporting document (JPG or PNG)", certNeeded: "This leave needs a supporting document", noBalanceTypes: "No balances",
+			close: "Close", Paid: "Paid", Draft: "Draft", "e.not_found": "Not found", daysCharged: "{n} day(s)",
 			"e.invalid_credentials": "Wrong username or password", "e.locked": "Account temporarily locked. Try again in {minutes} min",
 			"e.pending_approval": "Your account is waiting for HR approval", "e.inactive": "This account is inactive. Contact HR",
 			"e.device_pending": "This is a new device and is waiting for HR approval", "e.device_blocked": "This device is blocked",
@@ -147,6 +160,7 @@
 		doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
 		bell: '<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21a2 2 0 004 0"/>',
 		user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
+		wallet: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',
 	};
 
 	let toastTimer;
@@ -283,7 +297,7 @@
 	const fmtTime = (s) => { if (!s) return "—"; const m = String(s).match(/(\d{1,2}):(\d{2})/); return m ? `${pad(m[1])}:${m[2]}` : s; };
 	const fmtDT = (s) => (s ? `${String(s).slice(0, 10)} ${fmtTime(String(s).slice(11))}` : "—");
 	const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
-	const chipFor = (status) => ({ Approved: "ok", Present: "ok", Pending: "warn", Late: "warn", Incomplete: "warn", Rejected: "bad", Absent: "bad", Cancelled: "", "On Leave": "info", "Off Day": "" }[status] ?? "");
+	const chipFor = (status) => ({ Approved: "ok", Paid: "ok", Present: "ok", Pending: "warn", Late: "warn", Incomplete: "warn", Rejected: "bad", Absent: "bad", Cancelled: "", "On Leave": "info", "Off Day": "" }[status] ?? "");
 	const chip = (status) => h("span", { class: `chip ${chipFor(status)}` }, t(status || "none"));
 	const field = (label, input) => h("label", { class: "f" }, h("span", null, label), input);
 	const input = (props) => h("input", { class: "in", ...props });
@@ -336,7 +350,7 @@
 	let clockTimer, clockOffset = 0;
 	function shell(title, body) {
 		const me = S.me.employee;
-		const tabs = [["home", "home", t("home")], ["records", "list", t("records")], ["requests", "doc", t("requests")], ["alerts", "bell", t("alerts")], ["profile", "user", t("profile")]];
+		const tabs = [["home", "home", t("home")], ["records", "list", t("records")], ["requests", "doc", t("requests")], ["pay", "wallet", t("pay")], ["alerts", "bell", t("alerts")], ["profile", "user", t("profile")]];
 		return [
 			h("header", { class: "top" }, h("div", { class: "row" },
 				h("div", null, h("h1", null, title), h("div", { class: "sub" }, me.full_name)),
@@ -447,7 +461,6 @@
 	const KINDS = ["leave", "permission", "overtimeReq", "checkout", "attendance", "justification"];
 	const KIND_API = { leave: "leave", permission: "permission", overtimeReq: "overtime", checkout: "checkout", attendance: "attendance", justification: "justification" };
 	const OPTIONS = {
-		leave_type: ["Annual", "Sick", "Marriage", "Bereavement", "Maternity", "Hajj", "Unpaid", "Other"],
 		permission_type: ["Personal", "Work", "Medical", "Assignment", "Work Mission", "Training", "Conference"],
 		justification_type: ["Late", "Absence", "Early Leave", "Missing Punch", "Other"],
 	};
@@ -455,17 +468,32 @@
 	async function requestsScreen() {
 		const tabs = h("div", { class: "tabs" },
 			["new", "mine"].map((id) => h("button", { class: S.tab === id ? "on" : "", onclick: () => { S.tab = id; render(); } }, t(id === "new" ? "newRequest" : "myRequests"))));
-		if (S.tab === "new") return shell(t("requests"), [tabs, newRequestForm()]);
+		if (S.tab === "new") {
+			if (!S.leave) { const x = await api("my_leave"); S.leave = x.ok ? x.types : []; }
+			return shell(t("requests"), [tabs, newRequestForm()]);
+		}
 		const r = await api("my_requests");
 		if (!r.ok) return shell(t("requests"), [tabs, h("div", { class: "card empty" }, r.offline ? t("offline") : errText(r))]);
 		const label = { leave: "leave", permission: "permission", overtime: "overtimeReq", checkout: "checkout", attendance: "attendance", justification: "justification" };
 		const detail = (q) => [q.leave_type && t(q.leave_type), q.permission_type && t(q.permission_type), q.justification_type && t(q.justification_type),
-			q.from_date && `${q.from_date} → ${q.to_date}`, q.date, q.from_time && `${fmtTime(q.from_time)}–${fmtTime(q.to_time)}`, q.time && fmtTime(q.time), q.minutes && `${q.minutes} ${t("minutes")}`].filter(Boolean).join(" · ");
+			q.from_date && `${q.from_date} → ${q.to_date}`, q.days && t("daysCharged", { n: q.days }), q.date, q.from_time && `${fmtTime(q.from_time)}–${fmtTime(q.to_time)}`, q.time && fmtTime(q.time), q.minutes && `${q.minutes} ${t("minutes")}`].filter(Boolean).join(" · ");
 		return shell(t("requests"), [tabs, h("div", { class: "card" }, r.requests.length ? h("ul", { class: "list" }, r.requests.map((q) => h("li", null,
 			h("div", { class: "l" }, h("b", null, t(label[q.type])), h("span", { class: "muted" }, detail(q)), q.rejection_reason ? h("span", { class: "muted" }, q.rejection_reason) : null),
 			h("div", { class: "stack", style: "align-items:flex-end" }, chip(q.status),
 				q.status === "Pending" ? h("button", { class: "link", onclick: async () => { const x = await api("cancel_request", { request_type: q.type, name: q.name }); if (!x.ok) return fail(x); render(); } }, t("cancelReq")) : null)))) : h("div", { class: "empty" }, t("noRequests")))]);
 	}
+	/* phone photos are several MB: scale to 1600px JPEG before upload */
+	const shrinkImage = (file) => new Promise((resolve) => {
+		const img = new Image(), url = URL.createObjectURL(file);
+		img.onload = () => {
+			const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+			const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+			c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+			resolve(c.toDataURL("image/jpeg", 0.8));
+		};
+		img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+		img.src = url;
+	});
 	function newRequestForm() {
 		const kind = h("select", { class: "in" }, KINDS.map((k) => h("option", { value: k }, t(k))));
 		kind.value = S.reqKind || "leave";
@@ -479,7 +507,16 @@
 			const date = (def = today) => input({ type: "date", value: def });
 			const note = (req) => h("textarea", { class: "in", rows: 3, required: !!req });
 			Object.keys(f).forEach((x) => delete f[x]);
-			if (k === "leave") { add("leave_type", t("leaveType"), select(OPTIONS.leave_type)); add("from_date", t("fromDate"), date()); add("to_date", t("toDate"), date()); add("reason", t("notes"), note()); }
+			if (k === "leave") {
+				const types = S.leave || [];
+				const sel = h("select", { class: "in" }, types.map((o) => h("option", { value: o.name }, t(o.name) + (o.balance_based ? ` (${o.balance} ${t("dayUnit")})` : ""))));
+				add("leave_type", t("leaveType"), sel); add("from_date", t("fromDate"), date()); add("to_date", t("toDate"), date());
+				const file = input({ type: "file", accept: "image/jpeg,image/png" });
+				const fileField = field(t("attachCert"), file); fileField.hidden = true; box.append(fileField); f.attachment = file;
+				const sync = () => { const o = types.find((x) => x.name === sel.value); fileField.hidden = !(o && o.requires_attachment); };
+				sel.addEventListener("change", sync); sync();
+				add("reason", t("notes"), note());
+			}
 			if (k === "permission") { add("permission_type", t("permType"), select(OPTIONS.permission_type)); add("date", t("date"), date()); add("from_time", t("fromTime"), input({ type: "time" })); add("to_time", t("toTime"), input({ type: "time" })); add("reason", t("reason"), note()); }
 			if (k === "overtimeReq") { add("date", t("date"), date()); add("minutes", t("durationMin"), input({ type: "number", min: 1, max: 1440, inputMode: "numeric" })); add("reason", t("notes"), note()); }
 			if (k === "checkout" || k === "attendance") { add("date", t("date"), date()); add("time", t("time"), input({ type: "time" })); add("reason", t("reason"), note(true)); }
@@ -489,11 +526,41 @@
 		const btn = h("button", { class: "btn", type: "submit" }, t("submit"));
 		return h("form", { class: "card stack", onsubmit: (ev) => { ev.preventDefault(); withBusy(btn, async () => {
 			const body = { request_type: KIND_API[kind.value] };
-			for (const key in f) body[key] = f[key].value;
+			for (const key in f) {
+				if (f[key].type === "file") { if (f[key].files[0] && !f[key].closest("label").hidden) body[key] = await shrinkImage(f[key].files[0]); }
+				else body[key] = f[key].value;
+			}
 			const r = await api("submit_request", body);
 			if (!r.ok) return fail(r);
-			toast(t("requestSent"), "ok"); S.tab = "mine"; render();
+			toast(t("requestSent"), "ok"); S.leave = null; S.tab = "mine"; render();
 		}); } }, field(t("type"), kind), box, btn);
+	}
+
+	/* pay & leave */
+	const money = (n) => Number(n || 0).toLocaleString(lang === "ar" ? "ar-EG" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+	async function payScreen() {
+		const [lv, ps] = await Promise.all([api("my_leave"), api("my_payslips")]);
+		if (!ps.ok) return shell(t("pay"), h("div", { class: "card empty" }, ps.offline ? t("offline") : errText(ps)));
+		const balances = (lv.ok ? lv.types : []).filter((x) => x.balance_based);
+		const open = async (name) => {
+			const r = await api("my_payslip", { name }); if (!r.ok) return fail(r);
+			const sum = (type) => r.lines.filter((l) => l.type === type);
+			const rows = (list) => list.map((l) => h("li", null, h("div", { class: "l" }, h("span", null, t(l.component))), h("b", null, money(l.amount))));
+			const done = () => overlay.remove();
+			const overlay = h("div", { class: "overlay", onclick: (e) => { if (e.target === overlay) done(); } }, h("div", { class: "sheet stack" },
+				h("h3", null, `${r.payslip.start_date} → ${r.payslip.end_date}`),
+				h("div", { class: "muted" }, t("earnings")), h("ul", { class: "list" }, rows(sum("Earning"))),
+				h("div", { class: "muted" }, t("deductions")), h("ul", { class: "list" }, rows(sum("Deduction"))),
+				h("ul", { class: "list" }, h("li", null, h("b", null, t("netPay")), h("b", null, money(r.payslip.net_pay)))),
+				h("button", { class: "btn ghost", onclick: done }, t("close"))));
+			document.body.append(overlay);
+		};
+		return shell(t("pay"), [
+			h("div", { class: "card" }, h("h3", null, t("leaveBalance")), balances.length ? h("ul", { class: "list" }, balances.map((b) => h("li", null,
+				h("div", { class: "l" }, h("b", null, t(b.name))), h("b", null, `${b.balance} ${t("dayUnit")}`)))) : h("div", { class: "empty" }, t("noBalanceTypes"))),
+			h("div", { class: "card" }, h("h3", null, t("payslips")), ps.payslips.length ? h("ul", { class: "list" }, ps.payslips.map((p) => h("li", { onclick: () => open(p.name), style: "cursor:pointer" },
+				h("div", { class: "l" }, h("b", null, String(p.end_date).slice(0, 7)), h("span", { class: "muted" }, `${t("netPay")} ${money(p.net_pay)}`)), chip(p.status)))) : h("div", { class: "empty" }, t("noPayslips"))),
+		]);
 	}
 
 	/* alerts */
@@ -558,7 +625,7 @@
 		}
 		mount(h("div", { class: "boot" }, h("span", { class: "spin dark" })));
 		let nodes;
-		const screens = { home: homeScreen, records: recordsScreen, requests: requestsScreen, alerts: alertsScreen, profile: profileScreen };
+		const screens = { home: homeScreen, records: recordsScreen, requests: requestsScreen, pay: payScreen, alerts: alertsScreen, profile: profileScreen };
 		try { nodes = await (screens[S.screen] || homeScreen)(); } catch (e) { console.error(e); nodes = S.me ? shell(t("app"), h("div", { class: "card empty" }, t("genericError"))) : null; }
 		if (seq !== renderSeq) return;
 		if (!nodes || !S.token || !S.me) { if (!S.token) S.screen = "login"; return render(); }  // session ended while loading

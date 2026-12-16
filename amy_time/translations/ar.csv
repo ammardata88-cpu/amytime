@@ -1,85 +1,236 @@
 'To Time' must be after 'From Time' on the same day.,«إلى وقت» يجب أن يكون بعد «من وقت» في نفس اليوم.
+0 = no limit,0 = بلا حد
 A daily record for {0} on {1} already exists: {2},يوجد سجل يومي للموظف {0} بتاريخ {1} بالفعل: {2}
+A day with a missing punch is not deducted until HR fixes it,اليوم الذي ينقصه بصمة لا يُخصم إلى أن تصحّحه الموارد البشرية
+A fixed-term contract needs an end date.,العقد محدد المدة لازم له تاريخ نهاية.
 A leave cannot be longer than one year.,لا يمكن أن تزيد الإجازة عن سنة.
+A new slip starts as a draft.,القسيمة الجديدة بتبدأ كمسودة.
+A paid run cannot be cancelled.,مينفعش إلغاء تشغيل رواتب مدفوع.
+A paid slip cannot be cancelled.,مينفعش إلغاء قسيمة مدفوعة.
+A payroll run for {0} already exists.,يوجد تشغيل رواتب لفترة {0} بالفعل.
 A permission cannot be longer than 12 hours.,لا يمكن أن يزيد الإذن عن 12 ساعة.
 A punch within this many hours after an overnight shift ends still belongs to that shift's day,أي حركة خلال هذه المدة بعد نهاية الدوام الليلي تُحسب على يوم ذلك الدوام
+A salary slip for this employee and period already exists: {0},توجد قسيمة راتب لهذا الموظف في نفس الفترة: {0}
 A time change cannot span more than one year.,لا يمكن أن يمتد تغيير المواعيد لأكثر من سنة.
 Absence,غياب
 Absent,غائب
+Absent Days,أيام الغياب
 Accept as Punch,اعتماد كبصمة
 Accepted,مقبول
 Accepted from rejected punch {0} ({1}),تم القبول من البصمة المرفوضة {0} ({1})
+Accounting,المحاسبة
+Accounting (optional),المحاسبة (اختياري)
+Accrual Journal Entry,قيد الاستحقاق
+Acknowledged,تم الاطلاع
 Actions,إجراءات
+Activated By,فُعّل بواسطة
 Activation,تفعيل
 Activation Code,كود التفعيل
 Activation code: <b style='font-size:1.3em;letter-spacing:2px'>{0}</b> — give it to the employee together with the username and the portal link ({1}).,كود التفعيل: <b style='font-size:1.3em;letter-spacing:2px'>{0}</b> — سلّمه للموظف مع اسم المستخدم ورابط البوابة ({1}).
 Active,نشط
+Active Contract,العقد الساري
+Active contract. To change the salary create a new contract from the new start date.,عقد ساري. لتغيير الراتب أنشئ عقدًا جديدًا من تاريخ البداية الجديد.
+Add a leave allocation or an adjustment instead of editing the ledger by hand.,أضف تخصيص إجازة أو تعديل بدل تعديل السجل يدويًا.
 Address,العنوان
+Adjustment,تعديل
+Adjustment References,مراجع التسويات
+Advance Amount,مبلغ السلفة
+Advances,السلف
 After Grace,بعد فترة السماح
+Alert Before Expiry (days),تنبيه قبل الانتهاء (يوم)
 All,الجميع
+Allocate Annual Leave Automatically,تخصيص الإجازة السنوية تلقائياً
+Allocated,المخصص
+Allocation,تخصيص
+Allow Negative Balance,السماح برصيد سالب
 Allow Outside-location Punch For Approval,السماح بإرسال حركة خارج الموقع للاعتماد
 Allow Punching From Anywhere,السماح بالبصمة من أي مكان
 Allow Punching From the App,السماح بالبصمة من التطبيق
+Allowance,بدل
 Allowed Radius (m),نصف القطر المسموح (متر)
 Allowed Radius must be between 10 and 5000 metres.,نطاق السماح لازم يكون بين 10 و5000 متر.
+Amount,المبلغ
+Amount Type,نوع القيمة
+Amy Additional Salary,راتب إضافي
+Amy Appraisal Goal,هدف تقييم
 Amy Attendance Request,طلب حضور
 Amy Attendance Summary,ملخص الحضور
 Amy Checkout Request,طلب انصراف
+Amy Contract Line,سطر عقد
+Amy Custody Item,عهدة
 Amy Daily Attendance,الحضور اليومي
 Amy Daily Record,سجل يومي
+Amy Department,إدارة
+Amy Designation,مسمى وظيفي
 Amy Device,جهاز
 Amy Employee,موظف
+Amy Employee Advance,سلفة موظف
+Amy Employee Document,مستند موظف
+Amy Employment Contract,عقد عمل
+Amy End of Service,نهاية خدمة
+Amy Expiring Documents,المستندات المنتهية قريباً
+Amy HR,عمي للموارد البشرية
+Amy HR Settings,إعدادات الموارد البشرية
+Amy Holiday,عطلة رسمية
+Amy Holiday List,قائمة إجازات رسمية
+Amy Job Applicant,متقدم لوظيفة
+Amy Job Opening,وظيفة شاغرة
 Amy Justification,تبرير
+Amy Leave Allocation,تخصيص إجازة
+Amy Leave Balance,أرصدة الإجازات
+Amy Leave Ledger Entry,حركة رصيد إجازة
+Amy Leave Pay Tier,شريحة أجر إجازة
 Amy Leave Permission,استئذان
 Amy Leave Request,طلب إجازة
+Amy Leave Type,نوع إجازة
 Amy Location,موقع
 Amy Location Group,مجموعة مواقع
 Amy Location Group Item,عنصر مجموعة مواقع
 Amy Notification,إشعار
 Amy Overtime Request,طلب عمل إضافي
+Amy Payroll Register,كشف الرواتب
+Amy Payroll Run,تشغيل رواتب
+Amy Penalty,جزاء
+Amy Performance Appraisal,تقييم أداء
 Amy Punch,حركة بصمة
 Amy Registration Request,طلب تسجيل
 Amy Rejected Punch,حركة مرفوضة
+Amy Salary Component,مكوّن راتب
+Amy Salary Slip,قسيمة راتب
+Amy Salary Slip Line,سطر قسيمة راتب
+Amy Salary Structure,هيكل راتب
+Amy Salary Structure Line,سطر هيكل راتب
 Amy Shift Plan,خطة دوام
 Amy Shift Plan Day,يوم خطة دوام
 Amy Time,عمي تايم
 Amy Time Change,تغيير دوام
 Amy Time Settings,إعدادات عمي تايم
+An active contract cannot be re-priced. Create a new contract from the new start date.,لا يمكن تغيير راتب عقد ساري. أنشئ عقدًا جديدًا من تاريخ البداية الجديد.
+"An amount, or a percentage of the basic salary",مبلغ أو نسبة من الأساسي
+An approved payroll run cannot be deleted; cancel it first.,لا يمكن حذف تشغيل رواتب معتمد؛ ألغِه أولًا.
+An approved settlement cannot be edited.,لا يمكن تعديل تسوية معتمدة.
+An approved settlement cannot go back to draft.,لا يمكن إرجاع تسوية معتمدة لمسودة.
+An approved slip cannot be deleted; cancel it first.,لا يمكن حذف قسيمة معتمدة؛ ألغِها أولًا.
+An approved slip cannot be edited.,لا يمكن تعديل قسيمة معتمدة.
+An approved slip cannot go back to draft; cancel it and generate again.,لا يمكن إرجاع قسيمة معتمدة لمسودة؛ ألغِها وأنشئها من جديد.
+An employee cannot report to themselves.,الموظف لا يمكن أن يتبع نفسه.
+An employee cannot review themselves.,الموظف لا يمكن أن يقيّم نفسه.
+An employee file was already created: {0},تم إنشاء ملف موظف بالفعل: {0}
 An employee outside the location can send the punch with a reason; it appears in Pending punches,الموظف خارج الموقع يقدر يرسل الحركة مع سبب، وتظهر في «الحركات المعلقة»
 Annual,سنوية
+Annual Days (threshold and above),الأيام السنوية (من الحد فأكثر)
+Annual Days (under threshold),الأيام السنوية (أقل من الحد)
+Annual Leave Days Already Accrued,أيام الإجازة السنوية المتراكمة سابقاً
+Annual Leave Type,نوع الإجازة السنوية
+Annual entitlement {0} - {1},استحقاق الإجازة السنوية {0} - {1}
+Annual leave days cannot be negative.,أيام الإجازة السنوية لا يمكن أن تكون سالبة.
+Annual leave: days are taken from the employee's balance,الإجازة السنوية: تُخصم الأيام من رصيد الموظف
+Any,الكل
+Any date in the month it should be paid / deducted,أي تاريخ في شهر الصرف / الخصم
+Any date in the month of the first installment,أي تاريخ في شهر أول قسط
 App,التطبيق
+Applicable Fraction,النسبة المستحقة
+Applicant Name,اسم المتقدم
+Applied,تقدّم
+Applied In Slip,طُبّق في القسيمة
+Applies To,تنطبق على
+Apply to Saudi Nationals Only,للسعوديين فقط
 Approve,اعتماد
+Approve Run,اعتماد التشغيل
+Approve every draft slip? The employees are notified.,اعتماد كل القسائم المسودة؟ هيوصل إشعار للموظفين.
 Approved,معتمد
+Approved By,اعتمد بواسطة
 Approved Overtime (min),العمل الإضافي المعتمد (دقيقة)
+Areas to Improve,نقاط التحسين
+As On,حتى تاريخ
 Assignment,تكليف
 Attachment,المرفق
 Attendance,الحضور
 Attendance Day,يوم الدوام
+Attendance Summary,ملخص الحضور
 Auto-approve Registration Requests,اعتماد طلبات التسجيل تلقائياً
+Automatic,تلقائي
+Award,المكافأة
+Balance,الرصيد
+Balance Before,الرصيد قبل الطلب
+Balance before this request: {0},الرصيد قبل هذا الطلب: {0}
+Bank,البنك
+Basic,الأساسي
+Basic + housing + transport + fixed allowances. Filled from the active contract,الأساسي + السكن + النقل + البدلات الثابتة. يُملأ من العقد الساري
 Basic Information,البيانات الأساسية
+Basic Salary,الراتب الأساسي
 Bereavement,وفاة
 Bind Employee To One Device,ربط الموظف بجهاز واحد
 Blocked,محظور
+CV,السيرة الذاتية
+Calculation Notes,ملاحظات الحساب
+Cancel Run,إلغاء التشغيل
+Cancel the journal entry {0} in the accounts as well.,ألغِ قيد اليومية {0} في الحسابات كمان.
+Cancel this run and its slips?,إلغاء التشغيل ده وقسائمه؟
 Cancelled,ملغي
 Captured Photo,الصورة الملتقطة
+Carry Forward Unused Days,ترحيل الرصيد غير المستخدم
+Category,التصنيف
+Certificate,شهادة
 Check Duplicate Faces,فحص تكرار الوجه
 Choose a range of at most one year.,اختار فترة لا تزيد عن سنة.
+Choose a salary structure first.,اختار هيكل الراتب الأول.
+Choose a valid year and month.,اختار سنة وشهر صحيحين.
 Choose the department this notification is for.,اختار القسم الموجّه له الإشعار.
 Choose the employee this notification is for.,اختار الموظف الموجّه له الإشعار.
+Choose the visa type: Single or Multiple.,اختار نوع التأشيرة: مفردة أو متعددة.
+Closed,مغلق
+Closing Date,تاريخ الإغلاق
+Comment,تعليق
+Company,الشركة
+Component,المكوّن
+Components,المكوّنات
 Conference,مؤتمر
+Confirm the employer rate with your accountant before the first real payroll,أكّد نسبة صاحب العمل مع المحاسب قبل أول رواتب فعلية
+Contract,عقد
+Contract Type,نوع العقد
+Contract lines must be earnings; {0} is a deduction.,سطور العقد لازم تكون استحقاقات؛ {0} استقطاع.
+Contracts,العقود
 Coordinates,الإحداثيات
+Cost Center,مركز التكلفة
 Could not read your position. Allow location access and try again.,تعذّر تحديد موقعك. اسمح بالوصول للموقع وحاول تاني.
 Count Late Minutes From,احتساب دقائق التأخير من
+Count Weekends and Holidays,احتساب العطلات الأسبوعية والرسمية
+Counts for End of Service Wage,يدخل في أجر نهاية الخدمة
+Counts for Social Insurance,يدخل في أساس التأمينات
+Create Employee,إنشاء موظف
 Create an approved punch at the original time?,إنشاء بصمة معتمدة في وقتها الأصلي؟
+Create an employee file for this applicant?,إنشاء ملف موظف لهذا المتقدم؟
 Created Punch,الحركة المنشأة
 Daily Records,السجلات اليومية
 Date,التاريخ
+Date of Birth,تاريخ الميلاد
+Date of Joining,تاريخ المباشرة
 Day,اليوم
 Day Off,يوم راحة
 Days,الأيام
+Days & Balance,الأيام والرصيد
+Days (+ added / - used),الأيام (+ إضافة / - استهلاك)
+Days Charged,الأيام المحتسبة
+Days Deduction,خصم أيام
+Days Employed,أيام الخدمة في الفترة
+Days Left,الأيام المتبقية
+Days must be greater than zero.,الأيام لازم تكون أكبر من صفر.
+Days to Deduct,أيام الخصم
+Days to Deduct must be between 0 and 30.,أيام الخصم لازم تكون بين 0 و30.
+Deduct Absent Days,خصم أيام الغياب
+Deduct for Lateness,خصم التأخير
+Deducted In Slip,خُصم في القسيمة
+Deduction,استقطاع
+Deductions & Additions,الاستقطاعات والإضافات
+Default Holiday List,قائمة الإجازات الافتراضية
 Default Location Group,مجموعة المواقع الافتراضية
 Default Shift Plan,خطة الدوام الافتراضية
 Department,الإدارة
+Department (optional),الإدارة (اختياري)
+Department Name,اسم الإدارة
+Depends on Payment Days,يعتمد على أيام الدفع
+Description,الوصف
 Designation,المسمى الوظيفي
 Details,التفاصيل
 Device,الجهاز
@@ -88,9 +239,17 @@ Device Change,تغيير الجهاز
 Device ID,معرف الجهاز
 Devices,الأجهزة
 Dismiss,تجاهل
+Dismissal (Art. 80),فصل (م80)
 Dismissed,مُتجاهل
 Distance (m),المسافة (م)
 Distance From Location (m),المسافة من الموقع (م)
+Divorced,مطلق
+Document,المستند
+Document Reminders,تنبيهات المستندات
+Documents,المستندات
+Documents & Assets,المستندات والعهد
+Draft,مسودة
+Driving License,رخصة قيادة
 Duplicate Face Of,وجه مكرر مع
 Duration (min),المدة (دقيقة)
 ERPNext,ERPNext
@@ -98,16 +257,54 @@ ERPNext Employee,الموظف في ERPNext
 Early Leave,انصراف مبكر
 Early-leave Grace (min),فترة السماح للانصراف المبكر (دقيقة)
 Early-leave Minutes,دقائق الانصراف المبكر
+Earning,استحقاق
+Earnings & Deductions,الاستحقاقات والاستقطاعات
 Email,البريد الإلكتروني
+Emergency Contact,جهة اتصال للطوارئ
+Emergency Phone,جوال الطوارئ
 Employee,الموظف
+Employee Advances Account,حساب سلف الموظفين
 Employee Checkin,Employee Checkin
+Employee Insurance,تأمينات الموظف
+Employee Insurance Rate (override),نسبة تأمينات الموظف (استثناء)
 Employee No.,الرقم الوظيفي
-Employees,الموظفون
+Employee Share %,نسبة الموظف %
+Employees,عدد الموظفين
+Employees Can Request It,يظهر للموظفين في البوابة
+Employees still belong to this department.,لسه فيه موظفين تابعين للإدارة دي.
+Employees still hold this designation.,لسه فيه موظفين بالمسمى ده.
+Employer Insurance,تأمينات صاحب العمل
+Employer Insurance Rate (override),نسبة تأمينات صاحب العمل (استثناء)
+Employer Insurance Share,حصة صاحب العمل في التأمينات
+Employer Share %,نسبة صاحب العمل %
+Employment,بيانات التوظيف
+Employment Status,الحالة الوظيفية
+Employment Type,نوع التوظيف
+Employment contract,عقد العمل
 Empty = the default group from Settings,فارغ = المجموعة الافتراضية من الإعدادات
+Empty = the default list from HR Settings,فارغ = القائمة الافتراضية من إعدادات الموارد البشرية
 Empty = the default plan from Settings,فارغ = الخطة الافتراضية من الإعدادات
+Empty = the rate in HR Settings,فارغ = النسبة في إعدادات الموارد البشرية
+Encashment,تعويض نقدي
+End Date,تاريخ النهاية
+End of Service,نهاية الخدمة
+End of Service Award,مكافأة نهاية الخدمة
+End or cancel the contract before deleting it.,أنهِ العقد أو ألغِه قبل حذفه.
+End the Employee's Service on Approval,إنهاء خدمة الموظف عند الاعتماد
+Ended,منتهي
 Enrolled,مسجّل
+Enter the basic salary.,اكتب الراتب الأساسي.
+Enter the penalty amount.,اكتب مبلغ الجزاء.
 Every approved punch is created as an Employee Checkin for the linked employee (needs HRMS),كل حركة معتمدة تنزل في Employee Checkin للموظف المرتبط (تحتاج HRMS)
 Evidence,الأدلة
+"Example sick leave: 1-30 at 100%, 31-90 at 75%, 91+ at 0%",مثال المرضية: 1-30 بـ100%، 31-90 بـ75%، 91 فأكثر بـ0%
+Exceeds Expectations,يفوق التوقعات
+Exit / Re-entry Visa (non-Saudi),تأشيرة الخروج والعودة (لغير السعوديين)
+Exit / re-entry visa fee for leave {0},رسوم تأشيرة الخروج والعودة للإجازة {0}
+Exit / re-entry visas apply to non-Saudi employees only.,تأشيرات الخروج والعودة لغير السعوديين فقط.
+Expected Salary,الراتب المتوقع
+Expires On,تاريخ الانتهاء
+Expiry,انتهاء صلاحية
 Face,بصمة الوجه
 Face & Device,الوجه والجهاز
 Face Descriptor,Face Descriptor
@@ -120,37 +317,97 @@ Face Status,حالة الوجه
 Face Update,تحديث الوجه
 Face Verification,بصمة الوجه
 Failed Login Attempts,محاولات دخول فاشلة
+Family Members Travelling,عدد أفراد الأسرة المسافرين
+Fee Paid By,تتحمل الرسوم
+Female,أنثى
+File,الملف
+Fill From Structure,ملء من الهيكل
+Filled from the active employment contract,يُملأ من عقد العمل الساري
 First Check-in,أول حضور
+First Deduction Month,شهر أول قسط
 First Seen,أول استخدام
+Fixed,ثابت
+Fixed Amount,مبلغ ثابت
+Fixed Term,محدد المدة
+For example a medical certificate for sick leave,مثل التقرير الطبي للإجازة المرضية
 For field staff and external tasks: allows punching from anywhere while recording the coordinates,للمندوبين والمهام الخارجية: يسمح بالبصمة من أي مكان مع تسجيل الإحداثيات
 Friday,الجمعة
+From,من
 From Date,من تاريخ
+From Day,من اليوم
 From Time,من الساعة
+Full Award,المكافأة الكاملة
+Full-time,دوام كامل
 GPS Accuracy (m),دقة GPS (م)
+Gender,الجنس
 General,عام
 General Rules,القواعد العامة
+Generate Slips,إنشاء القسائم
+Generate the slips first.,أنشئ القسائم الأول.
 Geolocation is not available in this browser.,تحديد الموقع غير متاح في هذا المتصفح.
+Goal / KPI,الهدف / المؤشر
+Goals,الأهداف
 Grace periods cannot be negative.,فترات السماح لا يمكن أن تكون سالبة.
+Gross,الإجمالي
+Gross Pay,إجمالي الاستحقاق
 Group Name,اسم المجموعة
+HR,الموارد البشرية
+HR Settings,إعدادات الموارد البشرية
 Hajj,حج
+Health Insurance Expiry,انتهاء التأمين الطبي
+Health Insurance No.,رقم التأمين الطبي
+Health Insurance Provider,شركة التأمين الطبي
+Health insurance,التأمين الطبي
+Hired,تم التعيين
+Holiday List,قائمة الإجازات الرسمية
+Holidays,العطلات
+IBAN,الآيبان
 ID / Iqama Number,رقم الهوية / الإقامة
+ID / residency,الهوية / الإقامة
+ID Expiry,انتهاء الهوية / الإقامة
+ID Type,نوع الهوية
 IN,حضور
+Identity & Residency,الهوية والإقامة
 "If off, registration requests need HR approval",لو غير مفعل: طلبات التسجيل تحتاج اعتماد من الموارد البشرية
 If the shift end is earlier than its start it is treated as an overnight shift ending the next day,لو نهاية الدوام أقل من بدايته يُعتبر دواماً ليلياً ينتهي في اليوم التالي
 Inactive,غير نشط
 Incomplete,غير مكتمل
+Installment,القسط
+Insurance rates must be between 0 and 100.,نسب التأمينات لازم تكون بين 0 و100.
+Interview,مقابلة
+Interview Date,تاريخ المقابلة
+Interview Notes,ملاحظات المقابلة
+Iqama,إقامة
+Issued,مُسلَّم
+Issued On,تاريخ الإصدار
+Item Type,نوع العهدة
+Job Description,الوصف الوظيفي
+Job Opening,الوظيفة
+Job Openings,الوظائف الشاغرة
+Job Title,المسمى
+Joining Date,تاريخ المباشرة
 Justification,المبرر
 Justification Type,نوع المبرر
 Last Check-out,آخر انصراف
 Last Failed Attempt,آخر محاولة فاشلة
 Last Login,آخر دخول
 Last Seen,آخر استخدام
+Last Wage,آخر أجر
+Last Working Day,آخر يوم عمل
 Late,متأخر
 Late Grace (min),فترة السماح للتأخير (دقيقة)
 Late Minutes,دقائق التأخير
 Latitude,خط العرض Latitude
 Latitude / Longitude are out of range.,خط العرض / خط الطول خارج النطاق المسموح.
+Leave,إجازة
+Leave Encashment,بدل الإجازة
+Leave Requests,طلبات الإجازة
 Leave Type,نوع الإجازة
+Leave requests use this type; deactivate it instead.,فيه طلبات إجازة بتستخدم النوع ده؛ عطّله بدل الحذف.
+Leave type {0} is not active.,نوع الإجازة {0} غير مفعل.
+Leave {0},إجازة {0}
+Lines,السطور
+List Name,اسم القائمة
 Location,الموقع
 Location Group,مجموعة المواقع
 Location Name,اسم الموقع
@@ -161,10 +418,17 @@ Lockout Duration must be at least 1 minute.,مدة الإيقاف لازم تك�
 Login Validity (days),مدة صلاحية الدخول (يوم)
 Login Validity must be between 1 and 365 days.,صلاحية الدخول لازم تكون بين 1 و365 يوم.
 Longitude,خط الطول Longitude
+Lost,مفقود
 Lower = stricter. Recommended 0.45 - 0.55,أقل = أشد. الموصى به 0.45 - 0.55
+Male,ذكر
+Manager,المدير
 Manual,يدوي
 Map,الخريطة
+Marital Status,الحالة الاجتماعية
+Mark as Paid,تأكيد الدفع
 Marriage,زواج
+"Marriage, Hajj",الزواج، الحج
+Married,متزوج
 Match Threshold,حد التطابق
 Match Threshold must be between 0.2 and 0.9 (recommended 0.45 - 0.55).,حد التطابق لازم يكون بين 0.2 و0.9 (الموصى به 0.45 - 0.55).
 Maternity,وضع
@@ -172,50 +436,136 @@ Max Accepted GPS Error (m),أقصى خطأ GPS مقبول (م)
 Max Accepted GPS Error must be at least 10 metres.,أقصى خطأ GPS مقبول لازم يكون 10 متر على الأقل.
 Max Failed Logins,أقصى محاولات دخول فاشلة
 Max Failed Logins must be at least 3.,أقصى عدد محاولات دخول فاشلة لازم يكون 3 على الأقل.
+Maximum Days per Year,أقصى أيام في السنة
+Maximum Days per Year cannot be negative.,أقصى أيام في السنة لا يمكن أن تكون سالبة.
+Maximum Insurable Wage,الحد الأقصى لأجر الاشتراك
+Maximum Insurable Wage must be greater than zero.,الحد الأقصى لأجر الاشتراك لازم يكون أكبر من صفر.
 Medical,طبية
+Medical Insurance,تأمين طبي
+Meets Expectations,يحقق التوقعات
 Message,نص الإشعار
 Minimum Gap Between Punches (min),أقل فاصل بين حركتين (دقيقة)
 Minimum Gap Between Punches cannot be negative.,أقل فاصل بين البصمات لا يمكن أن يكون سالبًا.
 Missing Punch,نسيان بصمة
 Mobile,رقم الجوال
 Monday,الاثنين
+Month,الشهر
+Monthly Amount,المبلغ الشهري
+Monthly Wage for the Award,الأجر الشهري لحساب المكافأة
+Multiple,متعدد
 Name,الاسم
+National ID,هوية وطنية
+Nationality,الجنسية
 Nearest Location,أقرب موقع
+Needs Improvement,يحتاج تحسين
+Needs an Exit / Re-entry Visa,يحتاج تأشيرة خروج وعودة
+Net Pay,صافي الراتب
+Net Settlement,صافي التسوية
 New Activation Code,كود تفعيل جديد
+New Contract,عقد جديد
 New Shift End,نهاية الدوام الجديد
 New Shift Start,بداية الدوام الجديد
 No Face,لا يوجد وجه
 No Location,لا يوجد موقع
+None,لا يوجد
 Not Allowed,غير مسموح
 Not Enrolled,غير مسجّل
+"Not enough {0} balance: available {1}, requested {2}.",رصيد {0} غير كافي: المتاح {1}، والمطلوب {2}.
+Note,ملاحظة
 Note / Reason,ملاحظة / سبب
 Notes,ملاحظات
 Notifications,الإشعارات
+Number,الرقم
+Number of Installments,عدد الأقساط
 OUT,انصراف
 Off Day,يوم راحة
+Offer,عرض وظيفي
+On Hold,معلّق
 On Leave,في إجازة
+On Notice,فترة إشعار
+Once During Employment,مرة واحدة طوال الخدمة
+One-off balance carried from the old system; posted once when saved,رصيد من النظام القديم؛ يُسجَّل مرة واحدة عند الحفظ
+Only a draft settlement can be deleted.,التسوية المسودة فقط هي اللي تتحذف.
+Only an approved run can be marked as paid.,التشغيل المعتمد فقط هو اللي يتأكد دفعه.
 Only employees waiting for activation have an activation code.,كود التفعيل موجود فقط للموظفين في انتظار التفعيل.
+Only needed to mirror punches to HRMS Employee Checkin (optional),مطلوب فقط لمزامنة الحركات مع HRMS Employee Checkin (اختياري)
+Only one basic salary line is allowed.,مسموح بسطر راتب أساسي واحد فقط.
 Open,مفتوح
+Open Ended,غير محدد المدة
+Opened On,تاريخ الفتح
+Opening Balance,رصيد افتتاحي
+Opening Balance Posted,تم ترحيل الرصيد الافتتاحي
+Opening Leave Balance,رصيد الإجازة الافتتاحي
+Opening balance,رصيد افتتاحي
+Organisation,الهيكل التنظيمي
 Other,أخرى
+Other Deductions,استقطاعات أخرى
+Other Deductions Account,حساب الاستقطاعات الأخرى
+Other Dues,مستحقات أخرى
+Other Dues & Deductions,مستحقات واستقطاعات أخرى
 Out Of Location,خارج الموقع
+Outstanding,متميز
+Outstanding Advances,السلف المتبقية
 Overnight Punch Window (hours),نافذة حركات الدوام الليلي (ساعة)
 Overnight Punch Window must be between 0 and 12 hours.,نافذة البصمة الليلية لازم تكون بين 0 و12 ساعة.
+Overtime (min),العمل الإضافي (دقيقة)
 Overtime Duration (min),مدة العمل الإضافي (دقيقة)
 Overtime Duration must be between 1 and 1440 minutes.,مدة العمل الإضافي لازم تكون بين 1 و1440 دقيقة.
+Overtime Multiplier,معامل العمل الإضافي
+Overtime and penalty days are based on this component,يُبنى عليه الأجر الإضافي وخصم أيام الجزاء
+Overtime pay = basic / 30 / hours per day x multiplier x hours,أجر الإضافي = الأساسي ÷ 30 ÷ ساعات اليوم × المعامل × الساعات
+Paid,مدفوع
+Paid %,نسبة الأجر %
+Paid % must be between 0 and 100.,نسبة الأجر لازم تكون بين 0 و100.
+Part of this advance was already recovered through payroll.,جزء من السلفة اتسدد بالفعل من الرواتب.
+Part-time,دوام جزئي
+Passport,جواز سفر
 Password Hash,تجزئة كلمة المرور
+Pay & Bank,الراتب والبنك
+Pay Tiers,شرائح الأجر
+Payment,الدفع
+Payment Date,تاريخ الصرف
+Payment Journal Entry,قيد الدفع
+Payroll,الرواتب
+Payroll Month,شهر الراتب
+Payroll Payable Account,حساب الرواتب المستحقة
+Payroll Rules,قواعد الرواتب
+Payroll Run,تشغيل الرواتب
+Payroll Runs,تشغيل الرواتب
+Payroll payment {0},دفع رواتب {0}
+Payroll {0},رواتب {0}
+Penalty,نوع الجزاء
 Pending,قيد الانتظار
 Pending Activation,بانتظار التفعيل
+People,الأفراد
+Per Minute,بالدقيقة
+Per Minute deducts late + early-leave minutes at the daily rate / working minutes,بالدقيقة: يخصم دقائق التأخير والانصراف المبكر بمعدل اليوم ÷ دقائق العمل
+Percent of Basic,نسبة من الأساسي
+Period From,الفترة من
+Period To,الفترة إلى
 Permission Minutes,دقائق المغادرات
 Permission Type,نوع المغادرة
 Personal,شخصية
+Personal Details,البيانات الشخصية
+Phone,الجوال
 Photo,الصورة
+Pick a structure and press 'Fill From Structure',اختر هيكلاً ثم اضغط «ملء من الهيكل»
 Pick the Location on the Map,حدد الموقع على الخريطة
 Platform,النظام
 Please pick the location on the map or enter its coordinates.,من فضلك حدد الموقع على الخريطة أو اكتب الإحداثيات.
 Portal Title,عنوان البوابة
+Positions,عدد الوظائف
+Positions must be at least 1.,عدد الوظائف لازم يكون 1 على الأقل.
+Post Payroll Journal Entry,ترحيل قيد الرواتب
 Posted On,تاريخ النشر
 Present,حاضر
 Prevents enrolling the same face on two accounts,يمنع تسجيل نفس الوجه على حسابين
+Print,طباعة
+Pro-rated for part months and reduced by absence / unpaid leave,يُحتسب بالتناسب للشهر الجزئي ويتأثر بالغياب والإجازة بدون راتب
+Probation,تحت التجربة
+Probation Ends,نهاية فترة التجربة
+Probation period,فترة التجربة
+Profession (as on Iqama),المهنة (حسب الإقامة)
 Punch Count,عدد الحركات
 Punch Photo,صورة البصمة
 Punch Time,وقت الحركة
@@ -228,16 +578,26 @@ Punch method is 'device only': the face check will not be applied to punches.,ط
 Punch type is missing; create the punch manually instead.,نوع البصمة غير موجود؛ أنشئ البصمة يدويًا بدلًا من ذلك.
 Punches,الحركات
 Punches of the Day,بصمات اليوم
+Rating,التقدير
+Rating (1-5),التقييم (1-5)
 Reason,السبب
 Reason / Work Done,السبب / العمل المنجز
 Recalculate,إعادة الحساب
+Recovered,المستردّ
+Recruitment & Performance,التوظيف والأداء
+Reference,المرجع
+Reference DocType,نوع المرجع
 Registration Requests,طلبات التسجيل
 Reject,رفض
 Reject Request,رفض الطلب
 Rejected,مرفوض
 Rejected Punches,الحركات المرفوضة
 Rejection Reason,سبب الرفض
+Remarks,ملاحظات
+Repaying,قيد السداد
+Repayment,السداد
 Reports,التقارير
+Reports To,المدير المباشر
 Request,طلب
 Request Type,نوع الطلب
 Request approved,تم قبول الطلب
@@ -247,18 +607,61 @@ Requested Check-out Time,وقت الانصراف المطلوب
 Requests,الطلبات
 Require Face Verification,إجبار التحقق من الوجه
 Require Presence Inside Location,إجبار التواجد داخل الموقع
+Requires a Supporting Document,يتطلب مستنداً داعماً
 Reset Face,إعادة تعيين الوجه
 Reset Password,إعادة تعيين كلمة المرور
+Resignation,استقالة
+Result,النتيجة
+Retirement / Force Majeure / Special Case,تقاعد / قوة قاهرة / حالة خاصة
+Returned,مُرجَع
+Returned On,تاريخ الإرجاع
 Review Status,حالة المراجعة
 Reviewed By,تمت المراجعة بواسطة
 Reviewed On,تاريخ المراجعة
+Reviewer,المقيّم
+Row {0}: 'From Day' must be at least 1.,الصف {0}: «من اليوم» لازم يكون 1 على الأقل.
+Row {0}: 'To Day' is before 'From Day'.,الصف {0}: «إلى اليوم» قبل «من اليوم».
+Row {0}: Paid % must be between 0 and 100.,الصف {0}: نسبة الأجر لازم تكون بين 0 و100.
 Row {0}: location {1} is listed twice.,الصف {0}: الموقع {1} مكرر.
+Row {0}: only earnings can be part of a structure.,الصف {0}: الاستحقاقات فقط تدخل في الهيكل.
 "Row {0}: set both shift start and end for {1}, or mark it as a day off.",الصف {0}: حدد بداية ونهاية الوردية ليوم {1}، أو اجعله يوم إجازة.
 Row {0}: shift start and end cannot be the same.,الصف {0}: بداية ونهاية الوردية لا يمكن أن تتطابقا.
+Row {0}: the amount cannot be negative.,الصف {0}: المبلغ لا يمكن أن يكون سالبًا.
+Row {0}: the basic salary line must be a fixed amount.,الصف {0}: سطر الراتب الأساسي لازم يكون مبلغًا ثابتًا.
+Row {0}: the pay tiers overlap.,الصف {0}: شرائح الأجر متداخلة.
+Row {0}: the score must be between 0 and 5.,الصف {0}: الدرجة لازم تكون بين 0 و5.
+Row {0}: the value cannot be negative.,الصف {0}: القيمة لا يمكن أن تكون سالبة.
 Row {0}: {1} is listed twice.,الصف {0}: {1} مكرر.
+Rules,القواعد
+Salary,الراتب
+Salary Bank Account,حساب بنك الرواتب
+Salary Components,مكوّنات الراتب
+Salary Days Lost,أيام الراتب المفقودة
+Salary Days per Month,أيام الشهر للراتب
+Salary Days per Month must be between 26 and 31.,أيام الراتب في الشهر لازم تكون بين 26 و31.
+Salary Expense Account,حساب مصروف الرواتب
+Salary Slips,قسائم الرواتب
+Salary Structure,هيكل الراتب
+Salary component {0} is not active.,مكوّن الراتب {0} غير مفعل.
+Salary slip ready,قسيمة الراتب جاهزة
 Saturday,السبت
+Saudi National,سعودي الجنسية
 Save a Photo With Every Punch,حفظ صورة مع كل حركة
+Scope,النطاق
+Score (0-5),الدرجة (0-5)
+Score every goal before submitting the appraisal.,قيّم كل هدف قبل تقديم التقييم.
+Screening,فرز
+Serial No.,الرقم التسلسلي
+Service Days,أيام الخدمة
+Service Years,سنوات الخدمة
+Service Years Threshold,حد سنوات الخدمة
+"Set the company and the expense / payable accounts in HR Settings, or turn off journal entries.",حدد الشركة وحسابات المصروف والمستحق في إعدادات الموارد البشرية، أو أوقف قيود اليومية.
+"Set the company, payable account and salary bank account in HR Settings.",حدد الشركة وحساب المستحق وحساب بنك الرواتب في إعدادات الموارد البشرية.
+"Set the company, salary expense account and payroll payable account.",حدد الشركة وحساب مصروف الرواتب وحساب الرواتب المستحقة.
+Set the employee advances account in HR Settings.,حدد حساب سلف الموظفين في إعدادات الموارد البشرية.
 "Set the new shift start and end, or mark the period as a day off.",حدد بداية ونهاية الوردية الجديدة، أو اعتبر الفترة إجازة.
+Set the other deductions account in HR Settings.,حدد حساب الاستقطاعات الأخرى في إعدادات الموارد البشرية.
+Set the social insurance payable account in HR Settings.,حدد حساب التأمينات المستحقة في إعدادات الموارد البشرية.
 Settings,الإعدادات
 Setup,الإعداد
 Shift & Locations,الدوام والمواقع
@@ -270,20 +673,63 @@ Shift Start,بداية الدوام
 "Shift Start: once the grace period is exceeded, late minutes are counted from the shift start. After Grace: only the minutes beyond the grace period are counted.",بداية الدوام: بعد تجاوز فترة السماح تُحسب الدقائق من بداية الدوام. بعد السماح: تُحسب الدقائق الزائدة عن فترة السماح فقط.
 Shift start and end cannot be the same.,بداية ونهاية الوردية لا يمكن أن تتطابقا.
 Sick,مرضية
+Signed Contract,العقد الموقّع
 Similarity Score (lower = more similar),درجة التشابه (أقل = أشبه)
+Single,أعزب
+Slip,القسيمة
+Slips Generated,تم إنشاء القسائم
+Slips can only be generated while the run is a draft.,القسائم تُنشأ فقط والتشغيل لسه مسودة.
+Social Insurance (GOSI),التأمينات الاجتماعية
+Social Insurance No.,رقم التأمينات الاجتماعية
+Social Insurance Payable Account,حساب التأمينات المستحقة
+Social insurance (GOSI) applies to Saudi nationals by default,التأمينات الاجتماعية تُطبّق افتراضياً على السعوديين
+Some employees were skipped,تم تخطي بعض الموظفين
 Source,المصدر
+Start Date,تاريخ البداية
+Statistical,إحصائي
 Status,الحالة
 Status & Activation,الحالة والتفعيل
+Strengths,نقاط القوة
+Structure Name,اسم الهيكل
+Submitted,مُقدَّم
 Sunday,الأحد
 Superseded by a newer request,تم استبداله بطلب أحدث
 Sync Punches With ERPNext,مزامنة الحركات مع ERPNext
 Target,موجه إلى
+Terminated,منتهي الخدمة
+Termination / Contract End,إنهاء من الشركة / انتهاء العقد
+The advance amount must be greater than zero.,مبلغ السلفة لازم يكون أكبر من صفر.
+The amount must be greater than zero.,المبلغ لازم يكون أكبر من صفر.
+The annual leave type must use a leave balance.,نوع الإجازة السنوية لازم يعتمد على رصيد.
+The closing date is before the opening date.,تاريخ الإغلاق قبل تاريخ الفتح.
+The contract needs a basic salary component (a component marked 'Basic Salary').,العقد لازم فيه مكوّن راتب أساسي (مكوّن معلّم «الراتب الأساسي»).
+The date of birth must be before the joining date.,تاريخ الميلاد لازم يكون قبل تاريخ المباشرة.
 The employee will have to activate again with a new code. Continue?,الموظف هيحتاج يفعّل حسابه تاني بكود جديد. متابعة؟
+The end date is before the start date.,تاريخ النهاية قبل تاريخ البداية.
 The enrolled face will be deleted. The employee must enroll again. Continue?,هيتم حذف الوجه المسجّل والموظف لازم يسجّله من جديد. متابعة؟
 The face matches another employee. Approve anyway?,الوجه مطابق لموظف آخر. اعتماد على أي حال؟
 The face matches employee {0}. Review the photos; approve only if this is not a duplicate account.,الوجه مطابق للموظف {0}. راجع الصور، ولا تعتمد إلا لو الحساب مش مكرر.
+The goal weights must add up to 100% (now {0}%).,أوزان الأهداف لازم يكون مجموعها 100% (دلوقتي {0}%).
+The last working day is before the joining date.,آخر يوم عمل قبل تاريخ المباشرة.
+The monthly wage for the award is missing: add an active contract or type it.,الأجر الشهري لحساب المكافأة ناقص: أضف عقدًا ساريًا أو اكتبه.
+The net pay is negative; fix the deductions before approving.,صافي الراتب بالسالب؛ صحّح الاستقطاعات قبل الاعتماد.
+The number of installments must be at least 1.,عدد الأقساط لازم يكون 1 على الأقل.
+The overtime multiplier cannot be below 1.,معامل العمل الإضافي لا يمكن أن يقل عن 1.
+"The payroll entry does not balance (debit {0}, credit {1}).",قيد الرواتب غير متوازن (مدين {0}، دائن {1}).
+The period end is before its start.,نهاية الفترة قبل بدايتها.
+The rating must be between 1 and 5.,التقييم لازم يكون بين 1 و5.
+The reporting line loops back to this employee.,خط التبعية الإدارية بيرجع لنفس الموظف.
+The return date is before the issue date.,تاريخ الإرجاع قبل تاريخ التسليم.
+The selected dates are all days off or holidays: nothing to take.,كل الأيام المختارة عطلة أو راحة: مفيش أيام تتخصم.
+The structure has no basic salary line.,الهيكل مفيهوش سطر راتب أساسي.
+The structure needs a basic salary line.,الهيكل لازم فيه سطر راتب أساسي.
+There are no draft slips to approve.,مفيش قسائم مسودة للاعتماد.
+These slips have a negative net pay: {0},القسائم دي صافيها بالسالب: {0}
 "This employee is Active but has no password yet, so they cannot log in. Use 'Reset Password' to issue an activation code.",الموظف نشط لكن مالوش كلمة مرور، فمش هيقدر يدخل. استخدم «إعادة تعيين كلمة المرور» لإصدار كود تفعيل.
 This group has no locations: employees using it will not be able to punch (unless 'anywhere' is allowed).,المجموعة دي مفيهاش مواقع: الموظفين عليها مش هيقدروا يبصموا (إلا لو «من أي مكان» مسموح).
+This item was already applied in slip {0}.,البند ده اتطبق بالفعل في القسيمة {0}.
+This job opening is closed.,الوظيفة دي مقفولة.
+This penalty was already deducted in slip {0}.,الجزاء ده اتخصم بالفعل في القسيمة {0}.
 This period overlaps another leave request: {0},الفترة دي متداخلة مع طلب إجازة آخر: {0}
 This record was already reviewed.,السجل ده اتراجع قبل كده.
 This request has already been reviewed.,الطلب ده اتراجع قبل كده.
@@ -291,49 +737,97 @@ Thursday,الخميس
 Time,الوقت
 Times,الأوقات
 Title,العنوان
+To,إلى
 To Date,إلى تاريخ
 To Date cannot be before From Date.,تاريخ النهاية لا يمكن أن يسبق تاريخ البداية.
+To Day (0 = open),إلى اليوم (0 = مفتوح)
 To Time,إلى الساعة
-To link with payroll and leaves in ERPNext (optional),للربط مع الرواتب والإجازات في ERPNext (اختياري)
 Token,Token
 Token Expires,انتهاء الجلسة
 Too Soon,مبكر جداً
+Total Deductions,إجمالي الاستقطاع
+Total Gross,إجمالي الاستحقاق
+Total Monthly Salary,إجمالي الراتب الشهري
+Total Net,إجمالي الصافي
+Totals,الإجماليات
 Training,تدريب
+Treat Incomplete Days as Present,اعتبار اليوم الناقص حضوراً
 Tuesday,الثلاثاء
+Type,النوع
+Unknown salary component {0}.,مكوّن راتب غير معروف {0}.
 Unlock Account,فك إيقاف الحساب
 Unpaid,بدون راتب
+Unpaid Leave Days,أيام الإجازة بدون أجر
+"Unpaid or part-paid days, expressed as full days of salary",الأيام بدون أجر أو بأجر جزئي، محسوبة كأيام راتب كاملة
 Unregistered Device,جهاز غير مسجّل
+Unused Leave Days,أيام الإجازة غير المستخدمة
+Unused balance expired,انتهى الرصيد غير المستخدم
 Use My Current Position,استخدم موقعي الحالي
 Use the point tool and pick the place; the coordinates fill in automatically,اضغط على أداة النقطة وحدد المكان، وسيتم ملء الإحداثيات تلقائياً
-Used by the employee to log in to the app (usually the national / residence ID),يستخدمه الموظف للدخول للتطبيق (عادةً رقم الإقامة / الهوية)
+Used / Expired,المستخدم / المنتهي
+Used by the employee to log in to the app (usually the national / residence ID). Empty = the employee number or ID,يستخدمه الموظف للدخول للتطبيق (عادةً رقم الإقامة / الهوية). فارغ = الرقم الوظيفي أو الهوية
+Used when no pay tiers are defined. 0 = unpaid leave,تُستخدم لو لا توجد شرائح. صفر = إجازة بدون راتب
 Username,اسم المستخدم
 Username is required and cannot contain spaces.,اسم المستخدم مطلوب ولا يجوز أن يحتوي على مسافات.
 Username is too long.,اسم المستخدم طويل جدًا.
+Uses a Leave Balance,يعتمد على رصيد
+Value,القيمة
 Verification Data,بيانات التحقق
 View,عرض
+Visa Fee,رسوم التأشيرة
+Visa Months,أشهر التأشيرة
+Visa Type,نوع التأشيرة
+Warning,إنذار
 Warning: the face matches this employee,تحذير: الوجه مطابق لهذا الموظف
 Warning: this face matches employee <b>{0}</b> (score {1}). Compare the photos before approving.,تنبيه: الوجه ده مطابق للموظف <b>{0}</b> (النتيجة {1}). قارن الصور قبل الاعتماد.
+Warnings,تنبيهات
 Weak GPS,GPS ضعيف
 Wednesday,الأربعاء
 Weekdays,أيام الأسبوع
+Weight %,الوزن %
+Weighted Score (0-5),الدرجة المرجحة (0-5)
+When enabled an approved payroll run posts an accrual journal entry in ERPNext,عند التفعيل يُنشئ اعتماد تشغيل الرواتب قيد استحقاق في ERPNext
+Widowed,أرمل
+Within (days),خلال (يوم)
 Work,عمل
 Work Mission,مهمة عمل
+Work Permit,رخصة عمل
 Worked Hours,ساعات العمل
+Working Hours per Day,ساعات العمل اليومية
+Working Hours per Day must be between 1 and 24.,ساعات العمل اليومية لازم تكون بين 1 و24.
+Year,السنة
 You are not permitted to do this.,غير مسموح لك بتنفيذ ده.
 Your punch at {0} was accepted by HR.,تم قبول بصمتك الخاصة بـ {0} من الموارد البشرية.
+Your salary slip for {0} is ready. Net pay: {1}.,قسيمة راتبك لشهر {0} جاهزة. صافي الراتب: {1}.
 Your {0} request was approved.,تم قبول طلب {0} الخاص بك.
 Your {0} request was rejected.,تم رفض طلب {0} الخاص بك.
 Your {0} request was rejected. {1},تم رفض طلب {0} الخاص بك. {1}
 check-in,الحضور
 check-out,الانصراف
 device,بصمة الجهاز فقط
+employment contract,عقد العمل
+expired on {0},انتهى في {0}
+expires on {0},ينتهي في {0}
 face,الوجه
 "face: a face capture on every punch (strongest). face_or_device: the employee chooses. device: only checks the bound phone, not the employee's identity.",الوجه: صورة وجه عند كل حركة (الأقوى). الوجه أو بصمة الجهاز: يختار الموظف. بصمة الجهاز فقط: يتحقق من قفل الجوال وليس من هوية الموظف.
 face_or_device,الوجه أو بصمة الجهاز
+health insurance,التأمين الطبي
 justification,التبرير
 leave,الإجازة
 overtime,العمل الإضافي
 permission,الإذن
+probation period,فترة التجربة
+{0} already has an end-of-service settlement: {1},{0} عنده تسوية نهاية خدمة بالفعل: {1}
+{0} already has an {1} salary slip for this period: {2},{0} عنده قسيمة راتب ({1}) لنفس الفترة: {2}
+{0} can be granted only once during employment.,{0} تُمنح مرة واحدة فقط طوال الخدمة.
 {0} cannot be in the future.,{0} لا يمكن أن يكون في المستقبل.
+{0} custody item(s) not returned yet,{0} عهدة لم تُرجع بعد
+{0} does not use a balance; allocations are only for balance-based leave types.,{0} لا يعتمد على رصيد؛ التخصيص لأنواع الإجازات ذات الرصيد فقط.
+{0} has no active employment contract.,{0} ليس له عقد عمل ساري.
+{0} has no joining date.,{0} ليس له تاريخ مباشرة.
+{0} is already the basic salary component.,{0} هو مكوّن الراتب الأساسي بالفعل.
+{0} is limited to {1} days a year; already used or requested: {2}.,{0} محدودة بـ {1} يوم في السنة؛ المستخدم أو المطلوب سابقًا: {2}.
+{0} is only available for {1} employees.,{0} متاحة للموظفين ({1}) فقط.
 {0} request approved,تم قبول طلب {0}
 {0} request rejected,تم رفض طلب {0}
+{0} requires a supporting document.,{0} تتطلب مستندًا داعمًا.

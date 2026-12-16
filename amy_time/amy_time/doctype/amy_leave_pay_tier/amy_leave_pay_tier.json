@@ -1,0 +1,47 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-10 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "from_day",
+  "to_day",
+  "pay_percent"
+ ],
+ "fields": [
+  {
+   "fieldname": "from_day",
+   "fieldtype": "Int",
+   "label": "From Day",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "to_day",
+   "fieldtype": "Int",
+   "label": "To Day (0 = open)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pay_percent",
+   "fieldtype": "Percent",
+   "label": "Paid %",
+   "reqd": 1,
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-10 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Amy Time",
+ "name": "Amy Leave Pay Tier",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

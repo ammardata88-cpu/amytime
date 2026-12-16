@@ -2,6 +2,22 @@ frappe.ui.form.on("Amy Employee", {
 	refresh(frm) {
 		if (frm.is_new()) return;
 
+		frm.call("leave_summary").then((r) => {
+			(r.message || []).forEach((row) =>
+				frm.dashboard.add_indicator(`${__(row.leave_type)}: ${row.balance}`, row.balance > 0 ? "green" : "orange")
+			);
+		});
+		const open = (label, doctype, filters) =>
+			frm.add_custom_button(label, () => frappe.set_route("List", doctype, filters), __("HR"));
+		open(__("Salary Slips"), "Amy Salary Slip", { employee: frm.doc.name });
+		open(__("Leave Requests"), "Amy Leave Request", { employee: frm.doc.name });
+		open(__("Contracts"), "Amy Employment Contract", { employee: frm.doc.name });
+		open(__("Advances"), "Amy Employee Advance", { employee: frm.doc.name });
+		frm.add_custom_button(__("New Contract"), () =>
+			frappe.new_doc("Amy Employment Contract", { employee: frm.doc.name }), __("HR"));
+		frm.add_custom_button(__("End of Service"), () =>
+			frappe.new_doc("Amy End of Service", { employee: frm.doc.name }), __("HR"));
+
 		if (frm.doc.status === "Pending Activation" && frm.doc.activation_code) {
 			frm.dashboard.add_comment(
 				__("Activation code: <b style='font-size:1.3em;letter-spacing:2px'>{0}</b> — give it to the employee together with the username and the portal link ({1}).", [

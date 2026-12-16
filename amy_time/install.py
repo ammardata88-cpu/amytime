@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import frappe
 
+from amy_time.seed import seed_hr
+
 DEFAULT_PLAN = "Default Shift (Sun-Thu 08:00-16:00)"
 HR_ROLES = ("HR Manager", "HR User")
 
@@ -22,6 +24,7 @@ def after_install() -> None:
 		settings.default_shift_plan = plan
 	settings.flags.ignore_permissions = True
 	settings.save()
+	seed_hr()
 	frappe.db.commit()  # nosemgrep - install hook
 
 

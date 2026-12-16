@@ -12,7 +12,7 @@ from frappe import _
 from frappe.rate_limiter import rate_limit
 from frappe.utils import add_days, cint, date_diff, get_first_day, getdate, nowdate
 
-from amy_time.services import auth, daily, punching, registration
+from amy_time.services import auth, daily, files, hr_leave, punching, registration
 from amy_time.services.auth import ApiError
 from amy_time.utils import require_roles
 
@@ -204,7 +204,7 @@ REQUEST_DOCTYPES = {
 	"justification": "Amy Justification",
 }
 _SUMMARY_FIELDS = {
-	"leave": ["leave_type", "from_date", "to_date", "reason", "rejection_reason"],
+	"leave": ["leave_type", "from_date", "to_date", "days", "reason", "rejection_reason"],
 	"permission": ["permission_type", "date", "from_time", "to_time", "minutes", "reason"],
 	"overtime": ["date", "minutes", "reason"],
 	"checkout": ["date", "time", "reason"],
@@ -229,7 +229,7 @@ def _build_request(kind: str, emp: str, f: dict) -> dict:
 
 	if kind == "leave":
 		need("leave_type", "from_date", "to_date")
-		if f["leave_type"] not in _select_options(doctype, "leave_type"):
+		if not frappe.db.exists("Amy Leave Type", {"name": f["leave_type"], "is_active": 1, "show_in_portal": 1}):
 			raise ApiError("bad_value", field="leave_type")
 		_within(f["from_date"], BACKDATE_DAYS, 365, "from_date")
 		_within(f["to_date"], BACKDATE_DAYS, 365, "to_date")
@@ -263,7 +263,7 @@ def _build_request(kind: str, emp: str, f: dict) -> dict:
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 def submit_request(request_type=None, leave_type=None, permission_type=None, justification_type=None,
 				   date=None, from_date=None, to_date=None, time=None, from_time=None, to_time=None,
-				   minutes=None, reason=None, **_ignored):
+				   minutes=None, reason=None, attachment=None, **_ignored):
 	def run():
 		sess = _session()
 		if request_type not in REQUEST_DOCTYPES:
@@ -275,6 +275,14 @@ def submit_request(request_type=None, leave_type=None, permission_type=None, jus
 			"minutes": minutes, "reason": reason,
 		}
 		values = _build_request(request_type, sess["employee"], fields)
+		stored = None
+		if attachment and request_type == "leave":
+			try:
+				content, ext = files.decode_image(attachment)
+			except files.InvalidImage as exc:
+				raise ApiError("bad_photo") from exc
+			stored = files.store_private_file(content, ext, "leave")
+			values["attachment"] = stored[1]
 		savepoint = "amy_request"
 		frappe.db.savepoint(savepoint)
 		try:
@@ -285,7 +293,77 @@ def submit_request(request_type=None, leave_type=None, permission_type=None, jus
 			frappe.db.rollback(save_point=savepoint)
 			frappe.clear_messages()
 			raise ApiError("validation", message=frappe.utils.strip_html_tags(str(exc))) from exc
+		if stored:
+			files.attach_file(stored[0], doc.doctype, doc.name, "attachment")
 		return {"ok": True, "name": doc.name, "status": doc.status}
+
+	return _guard(run)
+
+
+# -- leave & pay ----------------------------------------------------------------
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def my_leave(**_ignored):
+	"""Leave types the employee may request, and the balance of the balance-based ones."""
+	def run():
+		sess = _session()
+		types = frappe.get_all(
+			"Amy Leave Type",
+			filters={"is_active": 1, "show_in_portal": 1},
+			fields=["name", "is_balance_based", "requires_attachment", "gender"],
+			order_by="is_balance_based desc, name asc",
+		)
+		gender = frappe.db.get_value("Amy Employee", sess["employee"], "gender")
+		out = []
+		for t in types:
+			if t.gender in ("Male", "Female") and gender and t.gender != gender:
+				continue
+			row = {"name": t.name, "requires_attachment": cint(t.requires_attachment),
+				   "balance_based": cint(t.is_balance_based)}
+			if cint(t.is_balance_based):
+				row["balance"] = round(hr_leave.balance(sess["employee"], t.name), 2)
+			out.append(row)
+		return {"ok": True, "types": out}
+
+	return _guard(run)
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def my_payslips(**_ignored):
+	def run():
+		sess = _session()
+		rows = frappe.get_all(
+			"Amy Salary Slip",
+			filters={"employee": sess["employee"], "status": ["in", ["Approved", "Paid"]]},
+			fields=["name", "start_date", "end_date", "gross_pay", "total_deductions", "net_pay", "status"],
+			order_by="end_date desc",
+			limit=24,
+		)
+		return {"ok": True, "payslips": rows}
+
+	return _guard(run)
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+def my_payslip(name=None, **_ignored):
+	def run():
+		sess = _session()
+		slip = frappe.db.get_value(
+			"Amy Salary Slip",
+			{"name": name or "", "employee": sess["employee"], "status": ["in", ["Approved", "Paid"]]},
+			["name", "start_date", "end_date", "gross_pay", "total_deductions", "net_pay", "status", "absent_days",
+			 "unpaid_leave_days", "late_minutes", "overtime_minutes"],
+			as_dict=True,
+		)
+		if not slip:
+			raise ApiError("not_found")
+		lines = frappe.get_all(
+			"Amy Salary Slip Line",
+			filters={"parent": slip.name, "parenttype": "Amy Salary Slip", "statistical": 0},
+			fields=["component", "type", "amount"],
+			order_by="idx asc",
+			parent_doctype="Amy Salary Slip",
+		)
+		return {"ok": True, "payslip": slip, "lines": lines}
 
 	return _guard(run)
 

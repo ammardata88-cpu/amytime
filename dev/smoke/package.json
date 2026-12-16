@@ -1,0 +1,6 @@
+{
+  "name": "amy-time-portal-smoke",
+  "private": true,
+  "description": "jsdom smoke test for the employee portal (run: npm i && node smoke.js)",
+  "devDependencies": { "jsdom": "24.1.3" }
+}

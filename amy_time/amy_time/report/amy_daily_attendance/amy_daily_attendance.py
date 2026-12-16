@@ -35,7 +35,7 @@ def get_columns():
 		{"fieldname": "weekday", "label": _("Day"), "fieldtype": "Data", "width": 90},
 		{"fieldname": "employee", "label": _("Employee"), "fieldtype": "Link", "options": "Amy Employee", "width": 120},
 		{"fieldname": "employee_name", "label": _("Name"), "fieldtype": "Data", "width": 160},
-		{"fieldname": "department", "label": _("Department"), "fieldtype": "Link", "options": "Department", "width": 120},
+		{"fieldname": "department", "label": _("Department"), "fieldtype": "Link", "options": "Amy Department", "width": 120},
 		{"fieldname": "status", "label": _("Status"), "fieldtype": "Data", "width": 90},
 		{"fieldname": "shift_start", "label": _("Shift Start"), "fieldtype": "Time", "width": 90},
 		{"fieldname": "shift_end", "label": _("Shift End"), "fieldtype": "Time", "width": 90},

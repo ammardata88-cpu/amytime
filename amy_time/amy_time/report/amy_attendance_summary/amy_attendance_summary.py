@@ -16,7 +16,7 @@ def get_columns():
 	return [
 		{"fieldname": "employee", "label": _("Employee"), "fieldtype": "Link", "options": "Amy Employee", "width": 130},
 		{"fieldname": "employee_name", "label": _("Name"), "fieldtype": "Data", "width": 170},
-		{"fieldname": "department", "label": _("Department"), "fieldtype": "Link", "options": "Department", "width": 130},
+		{"fieldname": "department", "label": _("Department"), "fieldtype": "Link", "options": "Amy Department", "width": 130},
 		{"fieldname": "present_days", "label": _("Present"), "fieldtype": "Int", "width": 80},
 		{"fieldname": "late_days", "label": _("Late"), "fieldtype": "Int", "width": 70},
 		{"fieldname": "absent_days", "label": _("Absent"), "fieldtype": "Int", "width": 80},

@@ -48,7 +48,7 @@ def parse_descriptor(raw) -> list[float]:
 def distance(a: list[float], b: list[float]) -> float:
 	if len(a) != len(b):
 		raise InvalidDescriptor("length mismatch")
-	return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)))
+	return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b, strict=True)))
 
 
 def closest(candidate: list[float], gallery: Iterable[tuple[str, list[float]]]):

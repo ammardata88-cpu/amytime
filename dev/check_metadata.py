@@ -21,7 +21,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, "amy_time")
-EXTERNAL = {"Department", "Designation", "Employee", "Employee Checkin", "User", "Role", "File"}
+EXTERNAL = {"Employee", "Company", "Cost Center", "Account", "Employee Checkin", "User", "Role", "File"}
 META_KEYS = {"doctype", "name", "creation", "modified", "owner", "modified_by", "docstatus", "idx", "parent",
 			 "parenttype", "parentfield", "status"}  # status handled per-doctype below
 LAYOUT = {"Section Break", "Column Break", "Tab Break"}
@@ -94,7 +94,7 @@ def check_fields(doctype: str, keys, where: str) -> None:
 	allowed = fields_of[doctype] | META_KEYS
 	for k in keys:
 		base = re.split(r"[\s(,]", k.strip().replace("`", ""))[0]
-		if base in ("*", "count", "distinct") or "." in base or base.startswith("tab"):
+		if base in ("*", "count", "distinct", "sum", "max", "min", "avg") or "." in base or base.startswith("tab"):
 			continue
 		if base not in allowed:
 			bad(f"{where}: '{base}' is not a field of {doctype}")
@@ -108,7 +108,7 @@ for path in glob.glob(os.path.join(APP, "**", "*.py"), recursive=True):
 	for node in ast.walk(tree):
 		# frappe.get_doc({...,"doctype": "Amy X", ...})
 		if isinstance(node, ast.Dict):
-			pairs = {k.value: v for k, v in zip(node.keys, node.values) if isinstance(k, ast.Constant) and isinstance(k.value, str)}
+			pairs = {k.value: v for k, v in zip(node.keys, node.values, strict=True) if isinstance(k, ast.Constant) and isinstance(k.value, str)}
 			dt = pairs.get("doctype")
 			if isinstance(dt, ast.Constant) and isinstance(dt.value, str) and dt.value in doctypes:
 				check_fields(dt.value, [k for k in pairs if k != "doctype"], f"{rel}:{node.lineno}")
@@ -138,7 +138,15 @@ for path in glob.glob(os.path.join(APP, "**", "*.py"), recursive=True):
 # attribute access on documents, e.g. settings.<field>, emp.<field>, doc.<field>
 ATTR_RECEIVERS = {
 	"Amy Time Settings": {"settings", "s"},
+	"Amy HR Settings": {"settings", "s"},
 }
+
+
+def settings_doctype(path: str) -> str:
+	"""`settings` means HR Settings inside the hr_* modules and the HR Settings controller."""
+	base = os.path.basename(path)
+	return "Amy HR Settings" if base.startswith("hr_") or base in ("amy_hr_settings.py", "seed.py") else "Amy Time Settings"
+
 for path in glob.glob(os.path.join(APP, "**", "*.py"), recursive=True):
 	if "/tests/" in path:
 		continue
@@ -147,6 +155,8 @@ for path in glob.glob(os.path.join(APP, "**", "*.py"), recursive=True):
 	for node in ast.walk(tree):
 		if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
 			for dt, names in ATTR_RECEIVERS.items():
+				if dt != settings_doctype(path):
+					continue
 				if node.value.id in names and node.attr not in fields_of[dt] | META_KEYS | {"get", "meta", "flags", "save", "name"}:
 					bad(f"{rel}:{node.lineno}: settings.{node.attr} is not a field of {dt}")
 
@@ -155,7 +165,7 @@ def class_name(doctype: str) -> str:
 	return re.sub(r"[^A-Za-z0-9]", "", doctype)
 
 
-for name, d in doctypes.items():
+for name in doctypes:
 	slug = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 	py = os.path.join(APP, "amy_time", "doctype", slug, f"{slug}.py")
 	if not os.path.exists(py):

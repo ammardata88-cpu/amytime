@@ -83,11 +83,19 @@ def _norm(value):
 def build_daily_record(employee: str, day) -> str | None:
 	"""Recompute one employee-day and upsert its Amy Daily Record. Returns the record name."""
 	day = getdate(day)
-	emp = frappe.db.get_value("Amy Employee", employee, ["name", "creation"], as_dict=True)
+	emp = frappe.db.get_value(
+		"Amy Employee", employee,
+		["name", "creation", "date_of_joining", "relieving_date", "employment_status"], as_dict=True,
+	)
 	if not emp:
 		return None
 	settings = get_settings()
 	cfg = get_day_config(employee, day)
+	# before the joining date / after the last working day there is nothing to attend
+	if emp.date_of_joining and day < getdate(emp.date_of_joining):
+		cfg["is_off"] = True
+	if emp.employment_status == "Terminated" and emp.relieving_date and day > getdate(emp.relieving_date):
+		cfg["is_off"] = True
 
 	punch_rows = frappe.get_all(
 		"Amy Punch",

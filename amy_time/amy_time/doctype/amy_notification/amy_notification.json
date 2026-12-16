@@ -45,7 +45,7 @@
    "fieldname": "department",
    "fieldtype": "Link",
    "label": "Department",
-   "options": "Department",
+   "options": "Amy Department",
    "depends_on": "eval:doc.target=='Department'",
    "mandatory_depends_on": "eval:doc.target=='Department'"
   },

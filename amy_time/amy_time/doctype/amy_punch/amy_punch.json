@@ -52,7 +52,7 @@
    "fieldname": "department",
    "fieldtype": "Link",
    "label": "Department",
-   "options": "Department",
+   "options": "Amy Department",
    "read_only": 1,
    "in_standard_filter": 1,
    "fetch_from": "employee.department"

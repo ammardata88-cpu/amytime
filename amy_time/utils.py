@@ -10,6 +10,10 @@ SETTINGS = "Amy Time Settings"
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 
+def get_hr_settings():
+	return frappe.get_cached_doc("Amy HR Settings")
+
+
 def get_settings():
 	return frappe.get_cached_doc(SETTINGS)
 

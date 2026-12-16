@@ -36,7 +36,48 @@
   "face_photo",
   "cb4",
   "face_preview",
-  "face_descriptor"
+  "face_descriptor",
+  "sb_hr_personal",
+  "gender",
+  "birth_date",
+  "marital_status",
+  "nationality",
+  "is_saudi",
+  "cb_hr_p2",
+  "address",
+  "emergency_name",
+  "emergency_phone",
+  "sb_hr_job",
+  "date_of_joining",
+  "employment_type",
+  "probation_end",
+  "cb_hr_j2",
+  "reports_to",
+  "employment_status",
+  "relieving_date",
+  "holiday_list",
+  "sb_hr_id",
+  "id_type",
+  "id_expiry",
+  "profession",
+  "cb_hr_i2",
+  "gosi_number",
+  "insurance_provider",
+  "insurance_number",
+  "insurance_expiry",
+  "documents",
+  "sb_hr_pay",
+  "basic_salary",
+  "total_salary",
+  "current_contract",
+  "cb_hr_b2",
+  "bank_name",
+  "iban",
+  "gosi_employee_rate",
+  "gosi_employer_rate",
+  "sb_hr_leave",
+  "opening_leave_days",
+  "opening_leave_posted"
  ],
  "fields": [
   {
@@ -56,8 +97,7 @@
    "fieldname": "username",
    "fieldtype": "Data",
    "label": "Username",
-   "description": "Used by the employee to log in to the app (usually the national / residence ID)",
-   "reqd": 1,
+   "description": "Used by the employee to log in to the app (usually the national / residence ID). Empty = the employee number or ID",
    "unique": 1,
    "in_list_view": 1,
    "in_global_search": 1
@@ -81,14 +121,14 @@
    "fieldname": "department",
    "fieldtype": "Link",
    "label": "Department",
-   "options": "Department",
+   "options": "Amy Department",
    "in_standard_filter": 1
   },
   {
    "fieldname": "designation",
    "fieldtype": "Link",
    "label": "Designation",
-   "options": "Designation"
+   "options": "Amy Designation"
   },
   {
    "fieldname": "mobile",
@@ -106,7 +146,7 @@
    "fieldname": "employee",
    "fieldtype": "Link",
    "label": "ERPNext Employee",
-   "description": "To link with payroll and leaves in ERPNext (optional)",
+   "description": "Only needed to mirror punches to HRMS Employee Checkin (optional)",
    "options": "Employee"
   },
   {
@@ -238,6 +278,238 @@
    "read_only": 1,
    "hidden": 1,
    "no_copy": 1
+  },
+  {
+   "fieldname": "sb_hr_personal",
+   "fieldtype": "Section Break",
+   "label": "Personal Details"
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Select",
+   "label": "Gender",
+   "options": "\nMale\nFemale"
+  },
+  {
+   "fieldname": "birth_date",
+   "fieldtype": "Date",
+   "label": "Date of Birth"
+  },
+  {
+   "fieldname": "marital_status",
+   "fieldtype": "Select",
+   "label": "Marital Status",
+   "options": "\nSingle\nMarried\nDivorced\nWidowed"
+  },
+  {
+   "fieldname": "nationality",
+   "fieldtype": "Data",
+   "label": "Nationality"
+  },
+  {
+   "fieldname": "is_saudi",
+   "fieldtype": "Check",
+   "label": "Saudi National",
+   "description": "Social insurance (GOSI) applies to Saudi nationals by default",
+   "default": "0",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_hr_p2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "emergency_name",
+   "fieldtype": "Data",
+   "label": "Emergency Contact"
+  },
+  {
+   "fieldname": "emergency_phone",
+   "fieldtype": "Data",
+   "label": "Emergency Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "sb_hr_job",
+   "fieldtype": "Section Break",
+   "label": "Employment"
+  },
+  {
+   "fieldname": "date_of_joining",
+   "fieldtype": "Date",
+   "label": "Date of Joining",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employment_type",
+   "fieldtype": "Select",
+   "label": "Employment Type",
+   "options": "Full-time\nPart-time\nContract\nProbation",
+   "default": "Full-time"
+  },
+  {
+   "fieldname": "probation_end",
+   "fieldtype": "Date",
+   "label": "Probation Ends"
+  },
+  {
+   "fieldname": "cb_hr_j2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reports_to",
+   "fieldtype": "Link",
+   "label": "Reports To",
+   "options": "Amy Employee"
+  },
+  {
+   "fieldname": "employment_status",
+   "fieldtype": "Select",
+   "label": "Employment Status",
+   "options": "Active\nOn Notice\nTerminated",
+   "default": "Active",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "relieving_date",
+   "fieldtype": "Date",
+   "label": "Last Working Day",
+   "read_only": 1
+  },
+  {
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Holiday List",
+   "description": "Empty = the default list from HR Settings",
+   "options": "Amy Holiday List"
+  },
+  {
+   "fieldname": "sb_hr_id",
+   "fieldtype": "Section Break",
+   "label": "Identity & Residency"
+  },
+  {
+   "fieldname": "id_type",
+   "fieldtype": "Select",
+   "label": "ID Type",
+   "options": "\nNational ID\nIqama\nPassport"
+  },
+  {
+   "fieldname": "id_expiry",
+   "fieldtype": "Date",
+   "label": "ID Expiry"
+  },
+  {
+   "fieldname": "profession",
+   "fieldtype": "Data",
+   "label": "Profession (as on Iqama)"
+  },
+  {
+   "fieldname": "cb_hr_i2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gosi_number",
+   "fieldtype": "Data",
+   "label": "Social Insurance No."
+  },
+  {
+   "fieldname": "insurance_provider",
+   "fieldtype": "Data",
+   "label": "Health Insurance Provider"
+  },
+  {
+   "fieldname": "insurance_number",
+   "fieldtype": "Data",
+   "label": "Health Insurance No."
+  },
+  {
+   "fieldname": "insurance_expiry",
+   "fieldtype": "Date",
+   "label": "Health Insurance Expiry"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Table",
+   "label": "Documents",
+   "options": "Amy Employee Document"
+  },
+  {
+   "fieldname": "sb_hr_pay",
+   "fieldtype": "Section Break",
+   "label": "Pay & Bank"
+  },
+  {
+   "fieldname": "basic_salary",
+   "fieldtype": "Currency",
+   "label": "Basic Salary",
+   "description": "Filled from the active employment contract",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_salary",
+   "fieldtype": "Currency",
+   "label": "Total Monthly Salary",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "current_contract",
+   "fieldtype": "Link",
+   "label": "Active Contract",
+   "options": "Amy Employment Contract",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_hr_b2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bank_name",
+   "fieldtype": "Data",
+   "label": "Bank"
+  },
+  {
+   "fieldname": "iban",
+   "fieldtype": "Data",
+   "label": "IBAN"
+  },
+  {
+   "fieldname": "gosi_employee_rate",
+   "fieldtype": "Percent",
+   "label": "Employee Insurance Rate (override)",
+   "description": "Empty = the rate in HR Settings"
+  },
+  {
+   "fieldname": "gosi_employer_rate",
+   "fieldtype": "Percent",
+   "label": "Employer Insurance Rate (override)"
+  },
+  {
+   "fieldname": "sb_hr_leave",
+   "fieldtype": "Section Break",
+   "label": "Opening Leave Balance"
+  },
+  {
+   "fieldname": "opening_leave_days",
+   "fieldtype": "Float",
+   "label": "Annual Leave Days Already Accrued",
+   "description": "One-off balance carried from the old system; posted once when saved"
+  },
+  {
+   "fieldname": "opening_leave_posted",
+   "fieldtype": "Check",
+   "label": "Opening Balance Posted",
+   "read_only": 1,
+   "no_copy": 1,
+   "hidden": 1
   }
  ],
  "index_web_pages_for_search": 0,

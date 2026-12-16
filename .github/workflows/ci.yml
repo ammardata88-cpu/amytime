@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Unit tests (pure Python, no Frappe needed)
-        run: python -m unittest amy_time.tests.test_logic -v
+        run: python -m unittest amy_time.tests.test_logic amy_time.tests.test_hr -v
       - name: Byte-compile every module
         run: python -m compileall -q amy_time
 
@@ -37,6 +37,8 @@ jobs:
           git diff --exit-code -- amy_time
       - name: DocType / controller cross-check
         run: python dev/check_metadata.py
+      - name: Every translatable string has an Arabic row
+        run: python dev/check_translations.py
 
   lint:
     name: Lint
@@ -54,3 +56,16 @@ jobs:
       - name: JavaScript syntax
         run: |
           for f in $(git ls-files 'amy_time/**/*.js' ':!:amy_time/public/vendor/**'); do node --check "$f"; done
+
+  portal-smoke:
+    name: Portal smoke test (jsdom)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+        working-directory: dev/smoke
+      - run: node smoke.js
+        working-directory: dev/smoke

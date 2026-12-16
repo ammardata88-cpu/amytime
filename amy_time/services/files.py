@@ -55,3 +55,27 @@ def save_private_image(content: bytes, ext: str, doctype: str, name: str, fieldn
 	file_doc.insert()
 	frappe.db.set_value(doctype, name, fieldname, file_doc.file_url, update_modified=False)
 	return file_doc.file_url
+
+
+def store_private_file(content: bytes, ext: str, prefix: str) -> tuple[str, str]:
+	"""Create a private File that is not attached yet; returns (file name, url). Attach it with
+	`attach_file` once the document exists, so HR can open it."""
+	file_doc = frappe.get_doc(
+		{
+			"doctype": "File",
+			"file_name": f"{prefix}-{frappe.generate_hash(length=10)}.{ext}",
+			"is_private": 1,
+			"content": content,
+		}
+	)
+	file_doc.flags.ignore_permissions = True
+	file_doc.insert()
+	return file_doc.name, file_doc.file_url
+
+
+def attach_file(file_name: str, doctype: str, name: str, fieldname: str) -> None:
+	frappe.db.set_value(
+		"File", file_name,
+		{"attached_to_doctype": doctype, "attached_to_name": name, "attached_to_field": fieldname},
+		update_modified=False,
+	)

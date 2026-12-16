@@ -14,7 +14,7 @@ frappe.query_reports["Amy Daily Attendance"] = {
 			default: frappe.datetime.get_today(),
 			reqd: 1,
 		},
-		{ fieldname: "department", label: __("Department"), fieldtype: "Link", options: "Department" },
+		{ fieldname: "department", label: __("Department"), fieldtype: "Link", options: "Amy Department" },
 		{ fieldname: "employee", label: __("Employee"), fieldtype: "Link", options: "Amy Employee" },
 		{
 			fieldname: "status",

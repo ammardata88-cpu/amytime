@@ -1,7 +1,7 @@
 app_name = "amy_time"
 app_title = "Amy Time"
 app_publisher = "Amy Tech"
-app_description = "Face + GPS attendance (check-in / check-out) for ERPNext"
+app_description = "Attendance (face + GPS), leave, payroll and HR for Frappe / ERPNext"
 app_email = ""
 app_license = "mit"
 
@@ -28,6 +28,8 @@ scheduler_events = {
 		"*/30 * * * *": ["amy_time.tasks.refresh_today"],
 		# close yesterday just after midnight, including overnight shifts
 		"10 0 * * *": ["amy_time.tasks.finalize_yesterday"],
+		# HR: annual leave allocation, contract end, document-expiry alerts
+		"30 1 * * *": ["amy_time.hr_tasks.daily"],
 	}
 }
 

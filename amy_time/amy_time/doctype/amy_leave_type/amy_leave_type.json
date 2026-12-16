@@ -1,0 +1,189 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-10 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "leave_type_name",
+  "is_active",
+  "show_in_portal",
+  "cb1",
+  "is_balance_based",
+  "carry_forward",
+  "allow_negative",
+  "sb_rules",
+  "pay_percent",
+  "max_days_per_year",
+  "include_holidays",
+  "cb2",
+  "requires_attachment",
+  "once_in_tenure",
+  "gender",
+  "sb_tiers",
+  "tiers"
+ ],
+ "fields": [
+  {
+   "fieldname": "leave_type_name",
+   "fieldtype": "Data",
+   "label": "Leave Type",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "show_in_portal",
+   "fieldtype": "Check",
+   "label": "Employees Can Request It",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_balance_based",
+   "fieldtype": "Check",
+   "label": "Uses a Leave Balance",
+   "description": "Annual leave: days are taken from the employee's balance",
+   "default": "0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "carry_forward",
+   "fieldtype": "Check",
+   "label": "Carry Forward Unused Days",
+   "default": "1",
+   "depends_on": "is_balance_based"
+  },
+  {
+   "fieldname": "allow_negative",
+   "fieldtype": "Check",
+   "label": "Allow Negative Balance",
+   "default": "0",
+   "depends_on": "is_balance_based"
+  },
+  {
+   "fieldname": "sb_rules",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "fieldname": "pay_percent",
+   "fieldtype": "Percent",
+   "label": "Paid %",
+   "description": "Used when no pay tiers are defined. 0 = unpaid leave",
+   "default": "100"
+  },
+  {
+   "fieldname": "max_days_per_year",
+   "fieldtype": "Float",
+   "label": "Maximum Days per Year",
+   "description": "0 = no limit"
+  },
+  {
+   "fieldname": "include_holidays",
+   "fieldtype": "Check",
+   "label": "Count Weekends and Holidays",
+   "default": "0"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "requires_attachment",
+   "fieldtype": "Check",
+   "label": "Requires a Supporting Document",
+   "description": "For example a medical certificate for sick leave",
+   "default": "0"
+  },
+  {
+   "fieldname": "once_in_tenure",
+   "fieldtype": "Check",
+   "label": "Once During Employment",
+   "description": "Marriage, Hajj",
+   "default": "0"
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Select",
+   "label": "Applies To",
+   "options": "Any\nMale\nFemale",
+   "default": "Any"
+  },
+  {
+   "fieldname": "sb_tiers",
+   "fieldtype": "Section Break",
+   "label": "Pay Tiers",
+   "description": "Example sick leave: 1-30 at 100%, 31-90 at 75%, 91+ at 0%"
+  },
+  {
+   "fieldname": "tiers",
+   "fieldtype": "Table",
+   "label": "Pay Tiers",
+   "options": "Amy Leave Pay Tier"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-10 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Amy Time",
+ "name": "Amy Leave Type",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "document_type": "Document",
+ "autoname": "field:leave_type_name",
+ "naming_rule": "By fieldname"
+}

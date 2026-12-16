@@ -1,0 +1,290 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-10 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_pay",
+  "days_in_month",
+  "hours_per_day",
+  "overtime_multiplier",
+  "cb_pay",
+  "late_policy",
+  "deduct_absence",
+  "exclude_incomplete",
+  "sb_gosi",
+  "gosi_saudi_only",
+  "gosi_employee_rate",
+  "gosi_employer_rate",
+  "cb_gosi",
+  "gosi_cap",
+  "sb_leave",
+  "annual_leave_type",
+  "annual_days_short",
+  "annual_days_long",
+  "cb_leave",
+  "annual_threshold_years",
+  "default_holiday_list",
+  "auto_allocate_leave",
+  "sb_docs",
+  "expiry_alert_days",
+  "sb_acc",
+  "post_journal_entry",
+  "company",
+  "cost_center",
+  "cb_acc",
+  "salary_expense_account",
+  "payroll_payable_account",
+  "gosi_payable_account",
+  "advance_account",
+  "other_deductions_account",
+  "bank_account"
+ ],
+ "fields": [
+  {
+   "fieldname": "sb_pay",
+   "fieldtype": "Section Break",
+   "label": "Payroll Rules"
+  },
+  {
+   "fieldname": "days_in_month",
+   "fieldtype": "Int",
+   "label": "Salary Days per Month",
+   "default": "30"
+  },
+  {
+   "fieldname": "hours_per_day",
+   "fieldtype": "Float",
+   "label": "Working Hours per Day",
+   "default": "8"
+  },
+  {
+   "fieldname": "overtime_multiplier",
+   "fieldtype": "Float",
+   "label": "Overtime Multiplier",
+   "description": "Overtime pay = basic / 30 / hours per day x multiplier x hours",
+   "default": "1.5"
+  },
+  {
+   "fieldname": "cb_pay",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "late_policy",
+   "fieldtype": "Select",
+   "label": "Deduct for Lateness",
+   "description": "Per Minute deducts late + early-leave minutes at the daily rate / working minutes",
+   "options": "None\nPer Minute",
+   "default": "None"
+  },
+  {
+   "fieldname": "deduct_absence",
+   "fieldtype": "Check",
+   "label": "Deduct Absent Days",
+   "default": "1"
+  },
+  {
+   "fieldname": "exclude_incomplete",
+   "fieldtype": "Check",
+   "label": "Treat Incomplete Days as Present",
+   "description": "A day with a missing punch is not deducted until HR fixes it",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_gosi",
+   "fieldtype": "Section Break",
+   "label": "Social Insurance (GOSI)"
+  },
+  {
+   "fieldname": "gosi_saudi_only",
+   "fieldtype": "Check",
+   "label": "Apply to Saudi Nationals Only",
+   "default": "1"
+  },
+  {
+   "fieldname": "gosi_employee_rate",
+   "fieldtype": "Percent",
+   "label": "Employee Share %",
+   "default": "9.75"
+  },
+  {
+   "fieldname": "gosi_employer_rate",
+   "fieldtype": "Percent",
+   "label": "Employer Share %",
+   "description": "Confirm the employer rate with your accountant before the first real payroll",
+   "default": "11.75"
+  },
+  {
+   "fieldname": "cb_gosi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gosi_cap",
+   "fieldtype": "Currency",
+   "label": "Maximum Insurable Wage",
+   "default": "45000"
+  },
+  {
+   "fieldname": "sb_leave",
+   "fieldtype": "Section Break",
+   "label": "Leave"
+  },
+  {
+   "fieldname": "annual_leave_type",
+   "fieldtype": "Link",
+   "label": "Annual Leave Type",
+   "options": "Amy Leave Type"
+  },
+  {
+   "fieldname": "annual_days_short",
+   "fieldtype": "Float",
+   "label": "Annual Days (under threshold)",
+   "default": "21"
+  },
+  {
+   "fieldname": "annual_days_long",
+   "fieldtype": "Float",
+   "label": "Annual Days (threshold and above)",
+   "default": "30"
+  },
+  {
+   "fieldname": "cb_leave",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "annual_threshold_years",
+   "fieldtype": "Float",
+   "label": "Service Years Threshold",
+   "default": "5"
+  },
+  {
+   "fieldname": "default_holiday_list",
+   "fieldtype": "Link",
+   "label": "Default Holiday List",
+   "options": "Amy Holiday List"
+  },
+  {
+   "fieldname": "auto_allocate_leave",
+   "fieldtype": "Check",
+   "label": "Allocate Annual Leave Automatically",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_docs",
+   "fieldtype": "Section Break",
+   "label": "Document Reminders"
+  },
+  {
+   "fieldname": "expiry_alert_days",
+   "fieldtype": "Int",
+   "label": "Alert Before Expiry (days)",
+   "default": "60"
+  },
+  {
+   "fieldname": "sb_acc",
+   "fieldtype": "Section Break",
+   "label": "Accounting (optional)",
+   "description": "When enabled an approved payroll run posts an accrual journal entry in ERPNext"
+  },
+  {
+   "fieldname": "post_journal_entry",
+   "fieldtype": "Check",
+   "label": "Post Payroll Journal Entry",
+   "default": "0"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "depends_on": "post_journal_entry"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center",
+   "depends_on": "post_journal_entry"
+  },
+  {
+   "fieldname": "cb_acc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "salary_expense_account",
+   "fieldtype": "Link",
+   "label": "Salary Expense Account",
+   "options": "Account",
+   "depends_on": "post_journal_entry"
+  },
+  {
+   "fieldname": "payroll_payable_account",
+   "fieldtype": "Link",
+   "label": "Payroll Payable Account",
+   "options": "Account",
+   "depends_on": "post_journal_entry"
+  },
+  {
+   "fieldname": "gosi_payable_account",
+   "fieldtype": "Link",
+   "label": "Social Insurance Payable Account",
+   "options": "Account",
+   "depends_on": "post_journal_entry"
+  },
+  {
+   "fieldname": "advance_account",
+   "fieldtype": "Link",
+   "label": "Employee Advances Account",
+   "options": "Account",
+   "depends_on": "post_journal_entry"
+  },
+  {
+   "fieldname": "other_deductions_account",
+   "fieldtype": "Link",
+   "label": "Other Deductions Account",
+   "options": "Account",
+   "depends_on": "post_journal_entry"
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Salary Bank Account",
+   "options": "Account",
+   "depends_on": "post_journal_entry"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-10 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Amy Time",
+ "name": "Amy HR Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1
+}

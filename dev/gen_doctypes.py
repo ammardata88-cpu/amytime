@@ -78,7 +78,7 @@ def emp_block(extra_dept=True):
           fetch_from="employee.full_name"),
     ]
     if extra_dept:
-        out.append(F("department", "Link", "Department", "الإدارة", options="Department",
+        out.append(F("department", "Link", "Department", "الإدارة", options="Amy Department",
                      read_only=True, in_standard_filter=True, fetch_from="employee.department"))
     return out
 
@@ -98,7 +98,7 @@ for _k, _v in STATUS_AR.items():
 
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 WEEKDAYS_AR = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
-for _e, _a in zip(WEEKDAYS, WEEKDAYS_AR):
+for _e, _a in zip(WEEKDAYS, WEEKDAYS_AR, strict=True):
     tr(_e, _a)
 
 APPROVAL = ["Pending", "Approved", "Rejected"]
@@ -227,23 +227,26 @@ add("Amy Shift Plan", "خطة دوام", [
 ], autoname="field:plan_name", naming_rule="By fieldname")
 
 # --- Employee -------------------------------------------------------------
+# The HR half of the employee file and every HR DocType live in hr_doctypes.py (same namespace).
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hr_fields.py"),
+             encoding="utf-8").read(), "hr_fields.py", "exec"))
 add("Amy Employee", "موظف", [
     F("sb_info", "Section Break", "Basic Information", "البيانات الأساسية"),
     F("full_name", "Data", "Name", "الاسم", reqd=True, in_list_view=True, in_global_search=True),
-    F("username", "Data", "Username", "اسم المستخدم", reqd=True, unique=True, in_list_view=True,
+    F("username", "Data", "Username", "اسم المستخدم", unique=True, in_list_view=True,
       in_global_search=True,
-      desc="Used by the employee to log in to the app (usually the national / residence ID)",
-      desc_ar="يستخدمه الموظف للدخول للتطبيق (عادةً رقم الإقامة / الهوية)"),
+      desc="Used by the employee to log in to the app (usually the national / residence ID). Empty = the employee number or ID",
+      desc_ar="يستخدمه الموظف للدخول للتطبيق (عادةً رقم الإقامة / الهوية). فارغ = الرقم الوظيفي أو الهوية"),
     F("employee_no", "Data", "Employee No.", "الرقم الوظيفي", in_standard_filter=True),
     F("id_number", "Data", "ID / Iqama Number", "رقم الهوية / الإقامة"),
     CB("cb1"),
-    F("department", "Link", "Department", "الإدارة", options="Department", in_standard_filter=True),
-    F("designation", "Link", "Designation", "المسمى الوظيفي", options="Designation"),
+    F("department", "Link", "Department", "الإدارة", options="Amy Department", in_standard_filter=True),
+    F("designation", "Link", "Designation", "المسمى الوظيفي", options="Amy Designation"),
     F("mobile", "Data", "Mobile", "رقم الجوال", options="Phone"),
     F("email", "Data", "Email", "البريد الإلكتروني", options="Email"),
     F("employee", "Link", "ERPNext Employee", "الموظف في ERPNext", options="Employee",
-      desc="To link with payroll and leaves in ERPNext (optional)",
-      desc_ar="للربط مع الرواتب والإجازات في ERPNext (اختياري)"),
+      desc="Only needed to mirror punches to HRMS Employee Checkin (optional)",
+      desc_ar="مطلوب فقط لمزامنة الحركات مع HRMS Employee Checkin (اختياري)"),
     F("sb_status", "Section Break", "Status & Activation", "الحالة والتفعيل"),
     F("status", "Select", "Status", "الحالة", options="Pending Activation\nActive\nInactive",
       default="Pending Activation", in_list_view=True, in_standard_filter=True),
@@ -270,6 +273,7 @@ add("Amy Employee", "موظف", [
     F("face_preview", "Image", "Photo", "الصورة", options="face_photo"),
     F("face_descriptor", "Long Text", "Face Descriptor", "Face Descriptor", read_only=True, hidden=True,
       no_copy=True),
+    *EMPLOYEE_HR_FIELDS,  # noqa: F821 (defined by hr_fields.py)
 ], autoname="format:AME-{#####}", naming_rule="Expression", title_field="full_name",
     search_fields="full_name,username,employee_no")
 
@@ -350,7 +354,7 @@ REJECT_REASONS = ["Face Mismatch", "No Face", "Face Not Enrolled", "Out Of Locat
                   "Weak GPS", "Unregistered Device", "Not Allowed", "Too Soon", "Other"]
 for _e, _a in zip(REJECT_REASONS, ["الوجه غير مطابق", "لا يوجد وجه", "الوجه غير مسجّل", "خارج الموقع",
                                    "لا يوجد موقع", "GPS ضعيف", "جهاز غير مسجّل", "غير مسموح", "مبكر جداً",
-                                   "أخرى"]):
+                                   "أخرى"], strict=True):
     tr(_e, _a)
 
 add("Amy Rejected Punch", "حركة مرفوضة", [
@@ -428,27 +432,46 @@ add("Amy Time Change", "تغيير دوام", [
 # --- Requests ----------------------------------------------------------------
 LEAVE_TYPES = ["سنوية", "مرضية", "زواج", "وفاة", "وضع", "حج", "بدون راتب", "أخرى"]
 LEAVE_EN = ["Annual", "Sick", "Marriage", "Bereavement", "Maternity", "Hajj", "Unpaid", "Other"]
-for _e, _a in zip(LEAVE_EN, LEAVE_TYPES):
+for _e, _a in zip(LEAVE_EN, LEAVE_TYPES, strict=True):
     tr(_e, _a)
 
 add("Amy Leave Request", "طلب إجازة", [
     *emp_block(extra_dept=False),
-    F("leave_type", "Select", "Leave Type", "نوع الإجازة", options="\n".join(LEAVE_EN), reqd=True,
+    F("leave_type", "Link", "Leave Type", "نوع الإجازة", options="Amy Leave Type", reqd=True,
       in_list_view=True, in_standard_filter=True),
     CB("cb1"),
     F("from_date", "Date", "From Date", "من تاريخ", reqd=True, in_list_view=True),
     F("to_date", "Date", "To Date", "إلى تاريخ", reqd=True, in_list_view=True),
     status_field(["Pending", "Approved", "Rejected", "Cancelled"], "Pending"),
-    SB("sb"),
+    F("sb_days", "Section Break", "Days & Balance", "الأيام والرصيد"),
+    F("days", "Float", "Days Charged", "الأيام المحتسبة", read_only=True, in_list_view=True),
+    F("balance_before", "Float", "Balance Before", "الرصيد قبل الطلب", read_only=True),
+    CB("cb_days"),
+    F("unpaid_equivalent_days", "Float", "Salary Days Lost", "أيام الراتب المفقودة", read_only=True,
+      desc="Unpaid or part-paid days, expressed as full days of salary",
+      desc_ar="الأيام بدون أجر أو بأجر جزئي، محسوبة كأيام راتب كاملة"),
+    F("sb", "Section Break"),
     F("reason", "Small Text", "Notes", "ملاحظات"),
     F("attachment", "Attach", "Attachment", "المرفق"),
     CB("cb2"),
     F("rejection_reason", "Small Text", "Rejection Reason", "سبب الرفض"),
     F("approved_by", "Link", "Reviewed By", "تمت المراجعة بواسطة", options="User", read_only=True),
+    F("sb_visa", "Section Break", "Exit / Re-entry Visa (non-Saudi)", "تأشيرة الخروج والعودة (لغير السعوديين)",
+      collapsible=True),
+    F("needs_visa", "Check", "Needs an Exit / Re-entry Visa", "يحتاج تأشيرة خروج وعودة", default="0"),
+    F("visa_type", "Select", "Visa Type", "نوع التأشيرة", options="\nSingle\nMultiple",
+      depends_on="needs_visa"),
+    F("family_members", "Int", "Family Members Travelling", "عدد أفراد الأسرة المسافرين",
+      depends_on="needs_visa"),
+    CB("cb_visa"),
+    F("visa_paid_by", "Select", "Fee Paid By", "تتحمل الرسوم", options="Company\nEmployee", default="Company",
+      depends_on="needs_visa"),
+    F("visa_months", "Int", "Visa Months", "أشهر التأشيرة", read_only=True, depends_on="needs_visa"),
+    F("visa_fee", "Currency", "Visa Fee", "رسوم التأشيرة", read_only=True, depends_on="needs_visa"),
 ], autoname="format:AML-{YY}{MM}-{#####}", naming_rule="Expression", title_field="employee_name")
 
 PERM_TYPES = ["Personal", "Work", "Medical", "Assignment", "Work Mission", "Training", "Conference"]
-for _e, _a in zip(PERM_TYPES, ["شخصية", "عمل", "طبية", "تكليف", "مهمة عمل", "تدريب", "مؤتمر"]):
+for _e, _a in zip(PERM_TYPES, ["شخصية", "عمل", "طبية", "تكليف", "مهمة عمل", "تدريب", "مؤتمر"], strict=True):
     tr(_e, _a)
 
 add("Amy Leave Permission", "استئذان", [
@@ -506,7 +529,7 @@ add("Amy Attendance Request", "طلب حضور", [
 ], autoname="format:AMA-{YY}{MM}-{#####}", naming_rule="Expression", title_field="employee_name")
 
 JUST_TYPES = ["Late", "Absence", "Early Leave", "Missing Punch", "Other"]
-for _e, _a in zip(JUST_TYPES, ["تأخير", "غياب", "انصراف مبكر", "نسيان بصمة", "أخرى"]):
+for _e, _a in zip(JUST_TYPES, ["تأخير", "غياب", "انصراف مبكر", "نسيان بصمة", "أخرى"], strict=True):
     tr(_e, _a)
 
 add("Amy Justification", "تبرير", [
@@ -529,7 +552,7 @@ add("Amy Notification", "إشعار", [
     F("target", "Select", "Target", "موجه إلى", options="All\nDepartment\nEmployee", default="All",
       in_list_view=True, in_standard_filter=True,
       opts_ar={"All": "الجميع", "Department": "إدارة", "Employee": "موظف"}),
-    F("department", "Link", "Department", "الإدارة", options="Department", depends_on="eval:doc.target=='Department'",
+    F("department", "Link", "Department", "الإدارة", options="Amy Department", depends_on="eval:doc.target=='Department'",
       mandatory_depends_on="eval:doc.target=='Department'"),
     F("employee", "Link", "Employee", "الموظف", options="Amy Employee", depends_on="eval:doc.target=='Employee'",
       mandatory_depends_on="eval:doc.target=='Employee'"),
@@ -537,6 +560,9 @@ add("Amy Notification", "إشعار", [
     F("posted_on", "Datetime", "Posted On", "تاريخ النشر", default="Now", in_list_view=True),
 ], autoname="format:AMN-{YY}{MM}-{#####}", naming_rule="Expression", title_field="title",
     sort_field="posted_on")
+
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hr_doctypes.py"),
+             encoding="utf-8").read(), "hr_doctypes.py", "exec"))
 
 # ---------------------------------------------------------------------------
 # Emit
@@ -584,7 +610,7 @@ def build(spec: dict) -> dict:
     elif is_single:
         doc.update({"issingle": 1, "permissions": [perm(r, True) for r in spec["permissions"]]})
     else:
-        doc["permissions"] = [perm(r) for r in ROLES_FULL]
+        doc["permissions"] = [perm(r) for r in spec.get("roles", ROLES_FULL)]
         doc["track_changes"] = 1 if spec.get("track_changes", True) else 0
         doc["document_type"] = "Document"
     if spec.get("autoname"):
@@ -599,12 +625,15 @@ def build(spec: dict) -> dict:
     return doc
 
 
-WORKSPACE_DIR = os.path.join(APP, "amy_time", "workspace", "amy_time")
-REPORTS = {
-    "Amy Attendance Summary": "ملخص الحضور",
-    "Amy Daily Attendance": "الحضور اليومي",
+WORKSPACE_ROOT = os.path.join(APP, "amy_time", "workspace")
+REPORTS = {  # name: (Arabic, reference doctype, roles)
+    "Amy Attendance Summary": ("ملخص الحضور", "Amy Daily Record", ROLES_FULL),
+    "Amy Daily Attendance": ("الحضور اليومي", "Amy Daily Record", ROLES_FULL),
+    "Amy Leave Balance": ("أرصدة الإجازات", "Amy Leave Ledger Entry", ROLES_FULL),
+    "Amy Payroll Register": ("كشف الرواتب", "Amy Salary Slip", ["System Manager", "HR Manager"]),
+    "Amy Expiring Documents": ("المستندات المنتهية قريباً", "Amy Employee", ROLES_FULL),
 }
-for _n, _a in REPORTS.items():
+for _n, (_a, _r, _roles) in REPORTS.items():
     tr(_n, _a)
 for _n, _a in {"Amy Time": "عمي تايم", "Attendance": "الحضور", "Employees": "الموظفون",
                "Requests": "الطلبات", "Setup": "الإعداد", "Reports": "التقارير",
@@ -615,42 +644,19 @@ for _n, _a in {"Amy Time": "عمي تايم", "Attendance": "الحضور", "Emp
     tr(_n, _a)
 
 
-def emit_workspace() -> None:
-    os.makedirs(WORKSPACE_DIR, exist_ok=True)
-    init_files = [os.path.join(APP, "amy_time", "workspace", "__init__.py"),
-                  os.path.join(WORKSPACE_DIR, "__init__.py")]
-    for p in init_files:
+def _emit_workspace(slug, title, icon, sequence, shortcuts, cards):
+    folder = os.path.join(WORKSPACE_ROOT, slug)
+    os.makedirs(folder, exist_ok=True)
+    for p in (os.path.join(WORKSPACE_ROOT, "__init__.py"), os.path.join(folder, "__init__.py")):
         if not os.path.exists(p):
             open(p, "w").close()
-
-    shortcuts = [
-        ("Employees", "Amy Employee", "DocType"), ("Punches", "Amy Punch", "DocType"),
-        ("Daily Records", "Amy Daily Record", "DocType"),
-        ("Rejected Punches", "Amy Rejected Punch", "DocType"),
-        ("Registration Requests", "Amy Registration Request", "DocType"),
-        ("Settings", "Amy Time Settings", "DocType"),
-    ]
-    cards = {
-        "Attendance": [("Amy Punch", "DocType"), ("Amy Daily Record", "DocType"),
-                       ("Amy Rejected Punch", "DocType"), ("Amy Time Change", "DocType")],
-        "Employees": [("Amy Employee", "DocType"), ("Amy Device", "DocType"),
-                      ("Amy Registration Request", "DocType")],
-        "Requests": [("Amy Leave Request", "DocType"), ("Amy Leave Permission", "DocType"),
-                     ("Amy Overtime Request", "DocType"), ("Amy Checkout Request", "DocType"),
-                     ("Amy Attendance Request", "DocType"), ("Amy Justification", "DocType")],
-        "Setup": [("Amy Time Settings", "DocType"), ("Amy Shift Plan", "DocType"),
-                  ("Amy Location", "DocType"), ("Amy Location Group", "DocType"),
-                  ("Amy Notification", "DocType")],
-        "Reports": [("Amy Attendance Summary", "Report"), ("Amy Daily Attendance", "Report")],
-    }
-    blocks = [{"id": "amyhdr0001", "type": "header",
-               "data": {"text": '<span class="h4"><b>Amy Time</b></span>', "col": 12}}]
+    blocks = [{"id": f"{slug[:4]}hdr0001", "type": "header",
+               "data": {"text": f'<span class="h4"><b>{title}</b></span>', "col": 12}}]
     for i, (label, _, _) in enumerate(shortcuts):
-        blocks.append({"id": f"amysc{i:05d}", "type": "shortcut", "data": {"shortcut_name": label, "col": 4}})
-    blocks.append({"id": "amyspc0001", "type": "spacer", "data": {"col": 12}})
+        blocks.append({"id": f"{slug[:4]}sc{i:05d}", "type": "shortcut", "data": {"shortcut_name": label, "col": 4}})
+    blocks.append({"id": f"{slug[:4]}spc0001", "type": "spacer", "data": {"col": 12}})
     for i, name in enumerate(cards):
-        blocks.append({"id": f"amycd{i:05d}", "type": "card", "data": {"card_name": name, "col": 4}})
-
+        blocks.append({"id": f"{slug[:4]}cd{i:05d}", "type": "card", "data": {"card_name": name, "col": 4}})
     links = []
     for name, items in cards.items():
         links.append({"hidden": 0, "is_query_report": 0, "label": name, "link_count": len(items),
@@ -662,18 +668,73 @@ def emit_workspace() -> None:
     ws = {
         "app": "amy_time", "charts": [], "content": json.dumps(blocks, ensure_ascii=False),
         "creation": STAMP, "custom_blocks": [], "docstatus": 0, "doctype": "Workspace",
-        "for_user": "", "hide_custom": 0, "icon": "clock", "idx": 0, "indicator_color": "",
-        "is_hidden": 0, "label": "Amy Time", "links": links, "modified": STAMP,
-        "modified_by": "Administrator", "module": MODULE, "name": "Amy Time", "number_cards": [],
+        "for_user": "", "hide_custom": 0, "icon": icon, "idx": 0, "indicator_color": "",
+        "is_hidden": 0, "label": title, "links": links, "modified": STAMP,
+        "modified_by": "Administrator", "module": MODULE, "name": title, "number_cards": [],
         "owner": "Administrator", "parent_page": "", "public": 1, "quick_lists": [], "roles": [],
-        "sequence_id": 90.0, "shortcuts": [
+        "sequence_id": sequence, "shortcuts": [
             {"color": "Grey", "doc_view": "List", "label": label, "link_to": target, "type": ltype}
             for label, target, ltype in shortcuts],
-        "title": "Amy Time",
+        "title": title,
     }
-    with open(os.path.join(WORKSPACE_DIR, "amy_time.json"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(folder, f"{slug}.json"), "w", encoding="utf-8") as fh:
         json.dump(ws, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
+
+
+for _n, _a in {"Amy HR": "عمي للموارد البشرية", "People": "الأفراد", "Leave": "الإجازات", "Payroll": "الرواتب",
+               "Deductions & Additions": "الاستقطاعات والإضافات", "Recruitment & Performance": "التوظيف والأداء",
+               "Organisation": "الهيكل التنظيمي", "Payroll Runs": "تشغيل الرواتب", "Salary Slips": "قسائم الرواتب",
+               "Leave Requests": "طلبات الإجازة", "Contracts": "العقود", "End of Service": "نهاية الخدمة",
+               "Job Openings": "الوظائف الشاغرة", "HR Settings": "إعدادات الموارد البشرية",
+               "Documents & Assets": "المستندات والعهد"}.items():
+    tr(_n, _a)
+
+
+def emit_workspace() -> None:
+    _emit_workspace(
+        "amy_time", "Amy Time", "clock", 90.0,
+        [("Employees", "Amy Employee", "DocType"), ("Punches", "Amy Punch", "DocType"),
+         ("Daily Records", "Amy Daily Record", "DocType"),
+         ("Rejected Punches", "Amy Rejected Punch", "DocType"),
+         ("Registration Requests", "Amy Registration Request", "DocType"),
+         ("Settings", "Amy Time Settings", "DocType")],
+        {
+            "Attendance": [("Amy Punch", "DocType"), ("Amy Daily Record", "DocType"),
+                           ("Amy Rejected Punch", "DocType"), ("Amy Time Change", "DocType")],
+            "Employees": [("Amy Employee", "DocType"), ("Amy Device", "DocType"),
+                          ("Amy Registration Request", "DocType")],
+            "Requests": [("Amy Leave Request", "DocType"), ("Amy Leave Permission", "DocType"),
+                         ("Amy Overtime Request", "DocType"), ("Amy Checkout Request", "DocType"),
+                         ("Amy Attendance Request", "DocType"), ("Amy Justification", "DocType")],
+            "Setup": [("Amy Time Settings", "DocType"), ("Amy Shift Plan", "DocType"),
+                      ("Amy Location", "DocType"), ("Amy Location Group", "DocType"),
+                      ("Amy Notification", "DocType")],
+            "Reports": [("Amy Attendance Summary", "Report"), ("Amy Daily Attendance", "Report")],
+        })
+    _emit_workspace(
+        "amy_hr", "Amy HR", "users", 91.0,
+        [("Employees", "Amy Employee", "DocType"), ("Leave Requests", "Amy Leave Request", "DocType"),
+         ("Payroll Runs", "Amy Payroll Run", "DocType"), ("Salary Slips", "Amy Salary Slip", "DocType"),
+         ("Contracts", "Amy Employment Contract", "DocType"), ("End of Service", "Amy End of Service", "DocType"),
+         ("HR Settings", "Amy HR Settings", "DocType")],
+        {
+            "People": [("Amy Employee", "DocType"), ("Amy Employment Contract", "DocType"),
+                       ("Amy Custody Item", "DocType")],
+            "Leave": [("Amy Leave Request", "DocType"), ("Amy Leave Allocation", "DocType"),
+                      ("Amy Leave Type", "DocType"), ("Amy Holiday List", "DocType"),
+                      ("Amy Leave Ledger Entry", "DocType")],
+            "Payroll": [("Amy Payroll Run", "DocType"), ("Amy Salary Slip", "DocType"),
+                        ("Amy Salary Structure", "DocType"), ("Amy Salary Component", "DocType")],
+            "Deductions & Additions": [("Amy Employee Advance", "DocType"), ("Amy Penalty", "DocType"),
+                                       ("Amy Additional Salary", "DocType"), ("Amy End of Service", "DocType")],
+            "Recruitment & Performance": [("Amy Job Opening", "DocType"), ("Amy Job Applicant", "DocType"),
+                                          ("Amy Performance Appraisal", "DocType")],
+            "Organisation": [("Amy Department", "DocType"), ("Amy Designation", "DocType"),
+                             ("Amy HR Settings", "DocType")],
+            "Reports": [("Amy Leave Balance", "Report"), ("Amy Payroll Register", "Report"),
+                        ("Amy Expiring Documents", "Report")],
+        })
 
 
 def emit_reports() -> None:
@@ -688,9 +749,9 @@ def emit_reports() -> None:
             "add_total_row": 0, "columns": [], "creation": STAMP, "disable_prepared_report": 0,
             "disabled": 0, "docstatus": 0, "doctype": "Report", "filters": [], "idx": 0,
             "is_standard": "Yes", "modified": STAMP, "modified_by": "Administrator", "module": MODULE,
-            "name": name, "owner": "Administrator", "prepared_report": 0, "ref_doctype": "Amy Daily Record",
+            "name": name, "owner": "Administrator", "prepared_report": 0, "ref_doctype": REPORTS[name][1],
             "report_name": name, "report_type": "Script Report",
-            "roles": [{"role": r} for r in ROLES_FULL],
+            "roles": [{"role": r} for r in REPORTS[name][2]],
         }
         with open(os.path.join(folder, f"{slug}.json"), "w", encoding="utf-8") as fh:
             json.dump(doc, fh, ensure_ascii=False, indent=1)
@@ -782,6 +843,11 @@ EXTRA_AR = {
     "{0} request approved": "تم قبول طلب {0}",
     "{0} request rejected": "تم رفض طلب {0}",
 }
+
+
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hr_translations.py"),
+             encoding="utf-8").read(), "hr_translations.py", "exec"))
+EXTRA_AR.update(HR_EXTRA_AR)  # noqa: F821 (defined by hr_translations.py)
 
 
 def main() -> int:

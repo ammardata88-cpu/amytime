@@ -12,12 +12,25 @@
   "from_date",
   "to_date",
   "status",
+  "sb_days",
+  "days",
+  "balance_before",
+  "cb_days",
+  "unpaid_equivalent_days",
   "sb",
   "reason",
   "attachment",
   "cb2",
   "rejection_reason",
-  "approved_by"
+  "approved_by",
+  "sb_visa",
+  "needs_visa",
+  "visa_type",
+  "family_members",
+  "cb_visa",
+  "visa_paid_by",
+  "visa_months",
+  "visa_fee"
  ],
  "fields": [
   {
@@ -40,9 +53,9 @@
   },
   {
    "fieldname": "leave_type",
-   "fieldtype": "Select",
+   "fieldtype": "Link",
    "label": "Leave Type",
-   "options": "Annual\nSick\nMarriage\nBereavement\nMaternity\nHajj\nUnpaid\nOther",
+   "options": "Amy Leave Type",
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1
@@ -75,6 +88,35 @@
    "in_standard_filter": 1
   },
   {
+   "fieldname": "sb_days",
+   "fieldtype": "Section Break",
+   "label": "Days & Balance"
+  },
+  {
+   "fieldname": "days",
+   "fieldtype": "Float",
+   "label": "Days Charged",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "balance_before",
+   "fieldtype": "Float",
+   "label": "Balance Before",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_days",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "unpaid_equivalent_days",
+   "fieldtype": "Float",
+   "label": "Salary Days Lost",
+   "description": "Unpaid or part-paid days, expressed as full days of salary",
+   "read_only": 1
+  },
+  {
    "fieldname": "sb",
    "fieldtype": "Section Break"
   },
@@ -103,6 +145,57 @@
    "label": "Reviewed By",
    "options": "User",
    "read_only": 1
+  },
+  {
+   "fieldname": "sb_visa",
+   "fieldtype": "Section Break",
+   "label": "Exit / Re-entry Visa (non-Saudi)",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "needs_visa",
+   "fieldtype": "Check",
+   "label": "Needs an Exit / Re-entry Visa",
+   "default": "0"
+  },
+  {
+   "fieldname": "visa_type",
+   "fieldtype": "Select",
+   "label": "Visa Type",
+   "options": "\nSingle\nMultiple",
+   "depends_on": "needs_visa"
+  },
+  {
+   "fieldname": "family_members",
+   "fieldtype": "Int",
+   "label": "Family Members Travelling",
+   "depends_on": "needs_visa"
+  },
+  {
+   "fieldname": "cb_visa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "visa_paid_by",
+   "fieldtype": "Select",
+   "label": "Fee Paid By",
+   "options": "Company\nEmployee",
+   "default": "Company",
+   "depends_on": "needs_visa"
+  },
+  {
+   "fieldname": "visa_months",
+   "fieldtype": "Int",
+   "label": "Visa Months",
+   "read_only": 1,
+   "depends_on": "needs_visa"
+  },
+  {
+   "fieldname": "visa_fee",
+   "fieldtype": "Currency",
+   "label": "Visa Fee",
+   "read_only": 1,
+   "depends_on": "needs_visa"
   }
  ],
  "index_web_pages_for_search": 0,

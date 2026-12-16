@@ -35,3 +35,9 @@ ignore = [
     "B904",
     "UP037",
 ]
+
+[tool.ruff.lint.per-file-ignores]
+# executed inside dev/gen_doctypes.py's namespace, so F / SB / add ... are not imported here
+"dev/hr_fields.py" = ["F821"]
+"dev/hr_doctypes.py" = ["F821"]
+"dev/hr_translations.py" = ["F821"]

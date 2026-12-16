@@ -1,0 +1,269 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-10 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "department",
+  "reason",
+  "cb1",
+  "joining_date",
+  "last_working_date",
+  "service_days",
+  "service_years",
+  "sb_wage",
+  "last_wage",
+  "sb_calc",
+  "full_award",
+  "applicable_fraction",
+  "cb_calc",
+  "eos_amount",
+  "sb_other",
+  "unused_leave_days",
+  "leave_encashment",
+  "other_dues",
+  "cb_other",
+  "outstanding_advances",
+  "other_deductions",
+  "net_settlement",
+  "sb_status",
+  "status",
+  "terminate_employee",
+  "cb_status",
+  "calculation_notes",
+  "approved_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Amy Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "read_only": 1,
+   "in_list_view": 1,
+   "fetch_from": "employee.full_name"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Amy Department",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "fetch_from": "employee.department"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Select",
+   "label": "Reason",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "Termination / Contract End\nResignation\nDismissal (Art. 80)\nRetirement / Force Majeure / Special Case"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "joining_date",
+   "fieldtype": "Date",
+   "label": "Joining Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "last_working_date",
+   "fieldtype": "Date",
+   "label": "Last Working Day",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "service_days",
+   "fieldtype": "Int",
+   "label": "Service Days",
+   "read_only": 1
+  },
+  {
+   "fieldname": "service_years",
+   "fieldtype": "Float",
+   "label": "Service Years",
+   "read_only": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "sb_wage",
+   "fieldtype": "Section Break",
+   "label": "Last Wage"
+  },
+  {
+   "fieldname": "last_wage",
+   "fieldtype": "Currency",
+   "label": "Monthly Wage for the Award",
+   "description": "Basic + housing + transport + fixed allowances. Filled from the active contract",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_calc",
+   "fieldtype": "Section Break",
+   "label": "Award"
+  },
+  {
+   "fieldname": "full_award",
+   "fieldtype": "Currency",
+   "label": "Full Award",
+   "read_only": 1
+  },
+  {
+   "fieldname": "applicable_fraction",
+   "fieldtype": "Float",
+   "label": "Applicable Fraction",
+   "read_only": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "cb_calc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "eos_amount",
+   "fieldtype": "Currency",
+   "label": "End of Service Award",
+   "read_only": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "sb_other",
+   "fieldtype": "Section Break",
+   "label": "Other Dues & Deductions"
+  },
+  {
+   "fieldname": "unused_leave_days",
+   "fieldtype": "Float",
+   "label": "Unused Leave Days"
+  },
+  {
+   "fieldname": "leave_encashment",
+   "fieldtype": "Currency",
+   "label": "Leave Encashment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "other_dues",
+   "fieldtype": "Currency",
+   "label": "Other Dues"
+  },
+  {
+   "fieldname": "cb_other",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "outstanding_advances",
+   "fieldtype": "Currency",
+   "label": "Outstanding Advances"
+  },
+  {
+   "fieldname": "other_deductions",
+   "fieldtype": "Currency",
+   "label": "Other Deductions"
+  },
+  {
+   "fieldname": "net_settlement",
+   "fieldtype": "Currency",
+   "label": "Net Settlement",
+   "read_only": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "sb_status",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nApproved\nPaid",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "terminate_employee",
+   "fieldtype": "Check",
+   "label": "End the Employee's Service on Approval",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "calculation_notes",
+   "fieldtype": "Small Text",
+   "label": "Calculation Notes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-10 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Amy Time",
+ "name": "Amy End of Service",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "document_type": "Document",
+ "autoname": "format:AEOS-{YYYY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "employee_name",
+ "show_title_field_in_link": 1
+}
