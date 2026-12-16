@@ -231,7 +231,10 @@ def build_slip(employee: str, start, end, run: str | None = None, refresh: bool 
 		for r in contract.lines
 	]
 	last_day = emp.relieving_date if emp.employment_status == "Terminated" else None
-	att = attendance_facts(employee, start, end, settings, refresh, emp.date_of_joining, last_day)
+	if cint(emp.allow_app):
+		att = attendance_facts(employee, start, end, settings, refresh, emp.date_of_joining, last_day)
+	else:  # HR-only employee: no punches to judge, so no attendance deductions
+		att = {"absent_days": 0.0, "late_minutes": 0, "early_leave_minutes": 0, "overtime_minutes": 0}
 	adj = pending_adjustments(employee, start, end)
 	inp = calc.SlipInput(
 		start=start, end=end, lines=lines, joining=getdate(emp.date_of_joining),

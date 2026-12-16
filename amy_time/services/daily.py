@@ -231,7 +231,7 @@ def build_for_all(day) -> int:
 	"""Rebuild one day for every active employee (scheduler / manual)."""
 	day = getdate(day)
 	done = 0
-	for employee in frappe.get_all("Amy Employee", filters={"status": "Active"}, pluck="name"):
+	for employee in frappe.get_all("Amy Employee", filters={"status": "Active", "allow_app": 1}, pluck="name"):
 		try:
 			build_daily_record(employee, day)
 			done += 1
